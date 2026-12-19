@@ -407,7 +407,7 @@ function renderPick(){
       <div id="mDs"><label class="f">Night(s)</label><input type="date" class="md" aria-label="Night 1" required ${rng}></div>
       </div><button type="button" class="btn" id="mMore" style="margin-top:8px">＋ another night</button>
       <div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-back>Back</button><button class="btn pri">Add show</button></div></form>`;
-    $('#mMore').onclick=()=>{const i=document.createElement('input');i.type='date';i.className='md';i.min=$('#mDs .md').min;i.max=$('#mDs .md').max;i.style.marginTop='6px';i.setAttribute('aria-label','Another night');$('#mDs').appendChild(i);i.focus()};
+    $('#mMore').onclick=()=>{const i=document.createElement('input');i.type='date';i.className='md';i.min='2026-01-01';i.max='2026-12-31';i.style.marginTop='6px';i.setAttribute('aria-label','Another night');$('#mDs').appendChild(i);i.focus()};
     $('#mf').addEventListener('submit',e=>{e.preventDefault();const ds=[...new Set($$('#mDs .md').map(i=>i.value).filter(Boolean))].sort();addEvent({artist:$('#mA').value.trim(),tour:$('#mT').value.trim()||$('#mK').value,city:$('#mC').value.trim(),venue:$('#mV').value.trim()},ds)});
   }
 }
