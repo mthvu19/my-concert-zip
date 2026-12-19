@@ -133,6 +133,8 @@ label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
 .sw{display:flex;flex-wrap:wrap;gap:6px}
 .sw button{width:32px;height:32px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.nights{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 8px}.nights span{display:inline-flex;align-items:center;gap:2px;background:#f3eefb;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:12.5px;font-weight:600;color:#4b3f78}.nights span button{border:0;background:none;width:24px;height:24px;color:#8a7fb0;font-size:14px}.nights span:not(:has(button)){padding-right:10px}.nights .more{border:1.5px dashed #cfc2ec;background:#faf7ff;color:var(--pri);border-radius:99px;padding:2px 10px;min-height:30px;font-size:12.5px}
+.pk .ck{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #b9a9de;border-radius:5px;font-style:normal;font-size:14px;color:#fff;background:#fff}.pk.on .ck,.pk:disabled .ck{background:var(--pri);border-color:var(--pri)}.pk:disabled{opacity:.6;cursor:default}.stick{position:sticky;bottom:-14px;margin:12px -14px -14px}
 .mtools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mtools .btn{min-height:34px;font-size:12.5px;padding:4px 10px}
 .mo{border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:8px;overflow:hidden}
 .mo>header{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;background:linear-gradient(90deg,#efe6fb,#fbe8f3);font:400 19px var(--pix);color:#3a2f66;letter-spacing:.05em}
@@ -258,26 +260,39 @@ const BGS=[['dream','Dreamy'],['pink','Pink grid'],['blue','Blue grid'],['lilac'
 const SWATCH=['#5b44a8','#d9629b','#4aa3c9','#6bb08a','#e3a948','#2f2752','#a58be0','#ef7f87','#8fb6e6','#f4c7dc'];
 const S={title:'my 2026 concert replay',note:'Money flies, memories stay ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,shows:[],hidden:[]};
 let bgImg=null,uid=1;
-try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){if(sv.note==='every lightstick, every scream, every sore throat ♡')delete sv.note;Object.assign(S,sv,{shows:(sv.shows||[]).map(s=>({...s,m:s.m||monOf(s.d)||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
+const evKey=s=>[s.artist,s.tour,s.city,s.venue].join('|');
+try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){if(sv.note==='every lightstick, every scream, every sore throat ♡')delete sv.note;
+  // older saves kept one entry per night: merge nights of the same show
+  const merged=[];for(const s of (sv.shows||[])){const ds=s.ds||(s.d?[s.d]:[]);const k=evKey(s);const ex=merged.find(x=>evKey(x)===k);if(ex)ex.ds=[...new Set([...ex.ds,...ds])].sort();else merged.push({id:s.id,artist:s.artist,tour:s.tour,city:s.city||'',venue:s.venue||'',ds,note:s.note||''})}
+  Object.assign(S,sv,{shows:merged.map(s=>({...s,m:monOf(s.ds[0])||s.m||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
 const persist=()=>{try{localStorage.setItem('czip26',JSON.stringify({...S,shows:S.shows.map(({media,cover,...r})=>r)}))}catch(e){}};
-const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||''));
 const visibleMonths=()=>[...Array(12)].map((_,i)=>i+1).filter(m=>!S.hidden.includes(m));
+const nights=()=>S.shows.reduce((n,s)=>n+Math.max(1,s.ds.length),0);
+// "Mar 13 & 14", "Mar 13, 14 & 15", "Feb 28 & Mar 1"
+function fmtNights(ds){
+  if(!ds.length)return'';const p=ds.map(k=>k.split('-').map(Number));const parts=[];let lastM=0;
+  for(const [,m,d] of p){parts.push(m===lastM?String(d):`${MON[m-1]} ${d}`);lastM=m}
+  return parts.length===1?parts[0]:parts.slice(0,-1).join(', ')+' & '+parts.at(-1);
+}
+const evTitle=s=>`${s.artist} ${s.tour}${s.city?' in '+s.city.split(',')[0]:''}`;
 
 /* ---------- month list UI ---------- */
 function showCard(s){
   return `<article class="sh" data-id="${s.id}">
-    <header><span>♡ ${esc(s.artist)}</span><button data-act="del" aria-label="Remove show">✕</button></header>
-    <div class="m"><b>${esc(s.tour)}</b>${esc(fmtDate(s.d))}${s.d&&s.city?' · ':''}${esc(s.city)}${s.venue?' · '+esc(s.venue):''}</div>
+    <header><span>♡ ${esc(s.artist)}</span><button data-act="del" aria-label="Remove this show">✕</button></header>
+    <div class="m"><b>${esc(s.tour)}</b>${esc([s.city,s.venue].filter(Boolean).join(' · '))}</div>
+    <div class="nights">${s.ds.map(d=>`<span>${esc(fmtDate(d))}${s.ds.length>1?`<button data-act="rmd" data-d="${d}" aria-label="Remove ${esc(fmtDate(d))}">×</button>`:''}</span>`).join('')}<button data-act="more" class="more">＋ night</button></div>
     <div class="thumbs">${s.media.map((m,j)=>`<button data-act="cover" data-j="${j}" class="${j===s.cover?'cov':''}" aria-label="Use as cover"><img src="${m.thumb}" alt=""><span class="x" data-act="rm" data-j="${j}" aria-label="Remove photo">×</span></button>`).join('')}
     <label class="add" style="width:52px;height:52px;border-radius:5px" aria-label="Add photos">＋<input type="file" accept="image/*" multiple class="sr" data-act="file"></label></div>
     <input class="nt" type="text" id="note-${s.id}" placeholder="a tiny note… (row 3, cried at the encore)" value="${esc(s.note||'')}" data-act="note">
   </article>`;
 }
 function renderShows(){
-  const box=$('#shows');
-  $('#shCount').textContent=`${S.shows.length} show${S.shows.length===1?'':'s'}`;
-  const ph=S.shows.reduce((a,s)=>a+s.media.length,0),vm=visibleMonths().length;
-  $('#stA').textContent=`${ph} photo${ph===1?'':'s'}`;$('#stB').textContent=`${vm} month${vm===1?'':'s'} in the frame`;
+  const box=$('#shows');const n=nights();
+  $('#shCount').textContent=`${n} night${n===1?'':'s'}`;
+  const ph=S.shows.reduce((a,s)=>a+s.media.length,0),cards=visibleMonths().reduce((a,m)=>a+Math.max(1,inMonth(m).length),0);
+  $('#stA').textContent=`${ph} photo${ph===1?'':'s'}`;$('#stB').textContent=`${cards} card${cards===1?'':'s'} in the frame`;
   $('#restore').hidden=!S.hidden.length;
   $('#hideEmpty').hidden=!visibleMonths().some(m=>!inMonth(m).length);
   box.innerHTML=visibleMonths().map(m=>{const list=inMonth(m);return `<section class="mo" data-m="${m}">
@@ -290,12 +305,14 @@ $('#shows').addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   const m=+(t.dataset.m||t.closest('.mo')?.dataset.m||0);const s=findShow(t);
   if(a==='add')openPick(m);
+  if(a==='more')openMore(s);
   if(a==='hide'){if(!S.hidden.includes(m))S.hidden.push(m)}
   if(a==='unhide'){S.hidden=S.hidden.filter(x=>x!==m)}
   if(a==='del')S.shows=S.shows.filter(x=>x!==s);
+  if(a==='rmd'){s.ds=s.ds.filter(d=>d!==t.dataset.d);s.m=monOf(s.ds[0])||s.m}
   if(a==='rm'){e.stopPropagation();e.preventDefault();s.media.splice(+t.dataset.j,1);if(s.cover>=s.media.length)s.cover=0}
   else if(a==='cover')s.cover=+t.dataset.j;
-  if(['hide','unhide','del','rm','cover'].includes(a)){persist();renderShows();draw()}
+  if(['hide','unhide','del','rm','cover','rmd'].includes(a)){persist();renderShows();draw()}
 });
 $('#shows').addEventListener('change',async e=>{
   const t=e.target;if(t.dataset.act!=='file')return;const s=findShow(t);
@@ -319,7 +336,14 @@ function thumbOf(src,w,h){const c=document.createElement('canvas');c.width=c.hei
 
 /* ---------- picker ---------- */
 const dlg=$('#pick');let P={};
-function openPick(month=0){P={step:'artist',q:'',tab:'all',month};renderPick();dlg.showModal();setTimeout(()=>$('#q')?.focus(),30)}
+function openPick(month=0){P={step:'artist',q:'',tab:'all',month,sel:new Set()};renderPick();dlg.showModal();setTimeout(()=>$('#q')?.focus(),30)}
+// add nights to an existing show: jump straight to its night list (or a date field for typed-in shows)
+function openMore(s){
+  const a=ARTISTS.get(s.artist);const ti=a?a.tours.findIndex(t=>t.name===s.tour):-1;
+  P={tab:'all',month:0,sel:new Set(),edit:s.id,q:''};
+  if(ti>=0){P.artist=s.artist;P.tour=ti;P.step='show';P.city=s.city}else{P.step='night'}
+  renderPick();dlg.showModal();
+}
 const POP=['BTS','SEVENTEEN','Stray Kids','ATEEZ','EXO','BLACKPINK','BIGBANG','TWICE','aespa','ENHYPEN','TXT','IVE','LE SSERAFIM','BABYMONSTER','Lady Gaga','Bruno Mars','The Weeknd','Harry Styles','Ariana Grande','Olivia Rodrigo','Ed Sheeran'];
 const inM=sh=>!P.month||monOf(sh.d)===P.month;
 const toursOf=a=>a.tours.map((t,i)=>({t,i,shows:t.shows.filter(inM)})).filter(x=>x.shows.length);
@@ -330,6 +354,7 @@ function matches(){
   arr.sort((a,b)=>(q?(b.key.startsWith(q)-a.key.startsWith(q)):0)||a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
   return arr;
 }
+const hasNight=(artist,tour,city,venue,d)=>S.shows.some(x=>x.artist===artist&&x.tour===tour&&x.city===city&&x.venue===venue&&x.ds.includes(d));
 function renderPick(){
   const b=$('#pickBody');
   $('#pickT').textContent=P.month?`find_a_show.exe — ${MONL[P.month-1]}`:'find_a_show.exe';
@@ -354,46 +379,73 @@ function renderPick(){
   }
   if(P.step==='show'){
     const a=ARTISTS.get(P.artist),t=a.tours[P.tour];
-    const pool=t.shows.filter(inM);const cities=[...new Set(pool.map(s=>s.city))];
+    const pool=t.shows.filter(s=>P.edit?true:inM(s));const cities=[...new Set(pool.map(s=>s.city))];
     const sel=pool.filter(s=>!P.city||s.city===P.city);
-    b.innerHTML=crumb()+`<p style="margin:0 0 6px">Which night were you there?</p>
+    const n=P.sel.size;
+    b.innerHTML=crumb()+`<p style="margin:0 0 6px">Which night${'s'} were you there? <small style="color:var(--mute)">Tick every night you went — they become one show.</small></p>
       ${cities.length>6?`<label class="f" for="cityF">City</label><select id="cityF"><option value="">All ${cities.length} cities</option>${cities.map(c=>`<option ${c===P.city?'selected':''}>${esc(c)}</option>`).join('')}</select>`:''}
-      <div class="list">${sel.map(s=>{const i=t.shows.indexOf(s);const taken=S.shows.some(x=>x.artist===a.name&&x.d===s.d&&x.city===s.city);return `<button data-show="${i}" class="${taken?'on':''}"><span><b>${esc(fmtDate(s.d))}</b> · ${esc(s.city)}<br><small>${esc(s.venue||'Venue TBA')}</small></span>${taken?'<span class="tag k">added</span>':s.d>todayKey?'<span class="tag up">upcoming</span>':''}</button>`}).join('')}
-      <button data-manual style="justify-content:center;border-style:dashed">✎ My date isn't here</button></div>`;
+      <div class="list">${sel.map(s=>{const i=t.shows.indexOf(s);const taken=hasNight(a.name,t.name,s.city,s.venue,s.d);const on=P.sel.has(i);return `<button data-show="${i}" class="pk ${on?'on':''}" aria-pressed="${on}" ${taken?'disabled':''}><i class="ck">${on||taken?'✓':''}</i><span><b>${esc(fmtDate(s.d))}</b> · ${esc(s.city)}<br><small>${esc(s.venue||'Venue TBA')}</small></span>${taken?'<span class="tag k">added</span>':s.d>todayKey?'<span class="tag up">upcoming</span>':''}</button>`}).join('')}
+      <button data-manual style="justify-content:center;border-style:dashed">✎ My date isn't here</button></div>
+      <div class="foot stick"><span class="l">${n?`${n} night${n>1?'s':''} picked`:'Pick one or more nights'}</span><button class="btn pri" data-addsel ${n?'':'disabled'}>Add ${n>1?n+' nights':'show'}</button></div>`;
     $('#cityF')?.addEventListener('change',e=>{P.city=e.target.value;renderPick()});
+  }
+  if(P.step==='night'){
+    const s=S.shows.find(x=>x.id===P.edit);
+    b.innerHTML=`<form id="nf"><p style="margin:0">Add another night of <b>${esc(evTitle(s))}</b></p><label class="f" for="nD">Date</label><input type="date" id="nD" required min="2026-01-01" max="2026-12-31">
+      <div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add night</button></div></form>`;
+    $('#nf').addEventListener('submit',e=>{e.preventDefault();addNights(s,[$('#nD').value])});
   }
   if(P.step==='manual'){
     const mm=String(P.month||1).padStart(2,'0'),last=new Date(2026,P.month||12,0).getDate();
+    const rng=`min="${P.month?`2026-${mm}-01`:'2026-01-01'}" max="${P.month?`2026-${mm}-${last}`:'2026-12-31'}"`;
     b.innerHTML=`<form id="mf"><div class="grid2">
-      <div><label class="f" for="mA">Artist</label><input type="text" id="mA" required value="${esc(P.artist||'')}" placeholder="e.g. Wren Evans"></div>
+      <div><label class="f" for="mA">Artist</label><input type="text" id="mA" required value="${esc(P.artist||'')}" placeholder="Name of artist / band / group"></div>
       <div><label class="f" for="mT">Show name</label><input type="text" id="mT" value="${esc(P.artist&&P.tour!=null?ARTISTS.get(P.artist)?.tours[P.tour]?.name:'')}" placeholder="Tour, fan meeting, festival…"></div>
-      <div><label class="f" for="mD">Date</label><input type="date" id="mD" required min="${P.month?`2026-${mm}-01`:'2026-01-01'}" max="${P.month?`2026-${mm}-${last}`:'2026-12-31'}" value="${P.month?`2026-${mm}-01`:''}"></div>
+      <div><label class="f" for="mC">City</label><input type="text" id="mC" placeholder="City"></div>
+      <div><label class="f" for="mV">Venue</label><input type="text" id="mV" placeholder="Venue"></div>
       <div><label class="f" for="mK">Type</label><select id="mK"><option>Concert</option><option>Fan meeting</option><option>Fansign / fancall</option><option>Festival</option><option>Showcase</option></select></div>
-      <div><label class="f" for="mC">City</label><input type="text" id="mC" placeholder="Hanoi"></div>
-      <div><label class="f" for="mV">Venue</label><input type="text" id="mV" placeholder="My Dinh National Stadium"></div>
-      </div><div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-back>Back</button><button class="btn pri">Add show</button></div></form>`;
-    $('#mf').addEventListener('submit',e=>{e.preventDefault();const k=$('#mK').value,d=$('#mD').value;addShow({artist:$('#mA').value.trim(),tour:$('#mT').value.trim()||k,d,city:$('#mC').value.trim(),venue:$('#mV').value.trim()})});
+      <div id="mDs"><label class="f">Night(s)</label><input type="date" class="md" aria-label="Night 1" required ${rng}></div>
+      </div><button type="button" class="btn" id="mMore" style="margin-top:8px">＋ another night</button>
+      <div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-back>Back</button><button class="btn pri">Add show</button></div></form>`;
+    $('#mMore').onclick=()=>{const i=document.createElement('input');i.type='date';i.className='md';i.min=$('#mDs .md').min;i.max=$('#mDs .md').max;i.style.marginTop='6px';i.setAttribute('aria-label','Another night');$('#mDs').appendChild(i);i.focus()};
+    $('#mf').addEventListener('submit',e=>{e.preventDefault();const ds=[...new Set($$('#mDs .md').map(i=>i.value).filter(Boolean))].sort();addEvent({artist:$('#mA').value.trim(),tour:$('#mT').value.trim()||$('#mK').value,city:$('#mC').value.trim(),venue:$('#mV').value.trim()},ds)});
   }
 }
-function crumb(){const a=ARTISTS.get(P.artist);const t=P.step==='show'&&toursOf(a).length>1?a.tours[P.tour].name:'';return `<div class="crumb"><button data-back>‹ Back</button><b style="color:var(--ink)">${esc(a.name)}</b>${t?' / '+esc(t):''}${P.month?' · '+MONL[P.month-1]:''}</div>`}
+function crumb(){const a=ARTISTS.get(P.artist);const t=P.step==='show'&&(P.edit||toursOf(a).length>1)?a.tours[P.tour].name:'';return `<div class="crumb">${P.edit?'':'<button data-back>‹ Back</button>'}<b style="color:var(--ink)">${esc(a.name)}</b>${t?' / '+esc(t):''}${P.month&&!P.edit?' · '+MONL[P.month-1]:''}</div>`}
 dlg.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
+  const t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.hasAttribute('data-close')){dlg.close();return}
   if(t.dataset.mon!=null){P.month=+t.dataset.mon;renderPick()}
   else if(t.dataset.tab){P.tab=t.dataset.tab;renderPick()}
-  else if(t.dataset.artist){P.artist=t.dataset.artist;P.step='tour';P.city='';renderPick()}
-  else if(t.dataset.tour){P.tour=+t.dataset.tour;P.step='show';P.city='';renderPick()}
-  else if(t.dataset.show){const a=ARTISTS.get(P.artist),tr=a.tours[P.tour],s=tr.shows[+t.dataset.show];addShow({artist:a.name,tour:tr.name,d:s.d,city:s.city,venue:s.venue})}
+  else if(t.dataset.artist){P.artist=t.dataset.artist;P.step='tour';P.city='';P.sel=new Set();renderPick()}
+  else if(t.dataset.tour){P.tour=+t.dataset.tour;P.step='show';P.city='';P.sel=new Set();renderPick()}
+  else if(t.dataset.show){const i=+t.dataset.show;P.sel.has(i)?P.sel.delete(i):P.sel.add(i);const sc=$('#pickBody').scrollTop;renderPick();$('#pickBody').scrollTop=sc}
+  else if(t.hasAttribute('data-addsel')){
+    const a=ARTISTS.get(P.artist),tr=a.tours[P.tour];const picked=[...P.sel].map(i=>tr.shows[i]);
+    if(P.edit){const s=S.shows.find(x=>x.id===P.edit);const mine=picked.filter(p=>p.city===s.city&&p.venue===s.venue);const others=picked.filter(p=>!mine.includes(p));addNights(s,mine.map(p=>p.d),true);groupAdd(a.name,tr.name,others)}
+    else groupAdd(a.name,tr.name,picked);
+  }
   else if(t.hasAttribute('data-manual')){P.step='manual';renderPick()}
   else if(t.hasAttribute('data-back')){P.step=P.step==='show'&&toursOf(ARTISTS.get(P.artist)||{tours:[]}).length>1?'tour':'artist';renderPick()}
 });
-function addShow(s){
-  if(!s.artist)return;
-  const m=monOf(s.d)||P.month||1;
-  S.shows.push({id:uid++,...s,m,note:'',media:[],cover:0});
-  S.hidden=S.hidden.filter(x=>x!==m);
+// nights picked in the same city & venue become one show; another city becomes its own show
+function groupAdd(artist,tour,picked){
+  const g=new Map();for(const p of picked){const k=p.city+'|'+p.venue;if(!g.has(k))g.set(k,{city:p.city,venue:p.venue,ds:[]});g.get(k).ds.push(p.d)}
+  let last=null;for(const v of g.values())last=addEvent({artist,tour,city:v.city,venue:v.venue},v.ds,true);
+  finish(last);
+}
+function addEvent(info,ds,quiet){
+  if(!info.artist)return null;
+  ds=[...ds].sort();const k=evKey(info);let s=S.shows.find(x=>evKey(x)===k);
+  if(s){s.ds=[...new Set([...s.ds,...ds])].sort()}
+  else{s={id:uid++,...info,ds,note:'',media:[],cover:0};S.shows.push(s)}
+  s.m=monOf(s.ds[0])||P.month||1;S.hidden=S.hidden.filter(x=>x!==s.m);
+  if(!quiet)finish(s);return s;
+}
+function addNights(s,ds,quiet){if(!s)return;s.ds=[...new Set([...s.ds,...ds.filter(Boolean)])].sort();s.m=monOf(s.ds[0])||s.m;S.hidden=S.hidden.filter(x=>x!==s.m);if(!quiet)finish(s);else finish(s)}
+function finish(s){
   persist();dlg.close();renderShows();draw();
-  const id=uid-1;setTimeout(()=>{const el=$(`.sh[data-id="${id}"]`);el?.scrollIntoView({block:'nearest'});el?.animate?.([{background:'#fde3f0'},{background:'#fff'}],900)},60);
+  if(s)setTimeout(()=>{const el=$(`.sh[data-id="${s.id}"]`);el?.scrollIntoView({block:'nearest'});el?.animate?.([{background:'#fde3f0'},{background:'#fff'}],900)},60);
 }
 $('#addBtn').onclick=()=>openPick(0);
 
@@ -437,40 +489,53 @@ const dark=()=>S.bg==='night';
 function fitText(c,txt,max,font,size,min=11){let s=size;c.font=font.replace('$',s);while(c.measureText(txt).width>max&&s>min){s-=1;c.font=font.replace('$',s)}if(c.measureText(txt).width>max){while(txt.length>2&&c.measureText(txt+'…').width>max)txt=txt.slice(0,-1);txt+='…'}return txt}
 function cover(c,m,x,y,w,h){const k=Math.max(w/m.w,h/m.h);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(m.el,x+(w-m.w*k)/2,y+(h-m.h*k)/2,m.w*k,m.h*k);c.restore()}
 
-function monthCard(c,x,y,w,h,mo,list){
-  const col=S.color,empty=!list.length,tbH=Math.max(28,Math.round(Math.min(w,h)*.11));
-  const lines=Math.min(list.length,3)+(list.length>3?1:0);
-  const lh=Math.max(16,Math.round(w*.062));const capH=empty?0:Math.round(lh*(list.length===1?2.9:lines*1.4+.9));
-  c.save();
-  c.globalAlpha=empty?.82:1;
+function wrapLines(c,txt,max,maxLines){
+  const words=txt.split(/\s+/);const lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width<=max||!cur)cur=t;else{lines.push(cur);cur=w}}
+  if(cur)lines.push(cur);
+  if(lines.length>maxLines){const keep=lines.slice(0,maxLines);let l=keep[maxLines-1]+' '+lines.slice(maxLines).join(' ');while(l.length>2&&c.measureText(l+'…').width>max)l=l.slice(0,-1);keep[maxLines-1]=l.trimEnd()+'…';return keep}
+  return lines.map(l=>{if(c.measureText(l).width<=max)return l;while(l.length>2&&c.measureText(l+'…').width>max)l=l.slice(0,-1);return l+'…'});
+}
+function frameBox(c,x,y,w,h,tbH,col,soft){
   c.fillStyle='rgba(60,40,120,.2)';rr(c,x+6,y+6,w,h,8);c.fill();
   c.fillStyle='#fff';rr(c,x,y,w,h,8);c.fill();c.strokeStyle=shade(col,-.2);c.lineWidth=2.5;c.stroke();
-  const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,empty?shade(col,.45):col);g.addColorStop(1,shade(col,empty?.7:.45));c.fillStyle=g;rr(c,x+2,y+2,w-4,tbH,[6,6,0,0]);c.fill();
-  c.textBaseline='middle';c.fillStyle='#fff';
-  c.font=`400 ${Math.round(1.3*(Math.round(tbH*.6)))}px "Jersey 10"`;const mt=MON[mo-1].toUpperCase();c.fillText(mt,x+10,y+2+tbH/2);const mw=c.measureText(mt).width;
-  if(!empty){const who=list.length===1?list[0].artist:`${list.length} shows`;c.fillText(fitText(c,'♡ '+who,w-mw-tbH*1.6-24,`400 ${'$'}px "Jersey 10","Noto Sans KR"`,Math.round(tbH*.65)),x+mw+18,y+2+tbH/2)}
-  const bx=x+w-tbH*.9;c.fillStyle='#f6f2fd';rr(c,bx,y+tbH*.22,tbH*.66,tbH*.6,3);c.fill();c.fillStyle=shade(col,-.3);c.font=`400 ${Math.round(1.3*(Math.round(tbH*.48)))}px "Jersey 10"`;c.textAlign='center';c.fillText('×',bx+tbH*.33,y+tbH*.54);c.textAlign='left';
-  const px=x+8,py=y+tbH+8,pw=w-16,ph=h-tbH-capH-14;
-  if(empty){
-    c.fillStyle='#f6f2fc';c.fillRect(px,py,pw,h-tbH-16);c.textAlign='center';c.fillStyle=shade(col,.1);
-    c.font=`400 ${Math.round(1.3*(Math.max(14,Math.round(w*.072))))}px "Jersey 10"`;c.fillText('✧ no show this month ✧',px+pw/2,py+(h-tbH-16)/2-lh*.4);
-    c.font=`500 ${Math.max(12,Math.round(w*.055))}px "Noto Sans"`;c.fillStyle='#9a8fbd';c.fillText('saving up for tickets',px+pw/2,py+(h-tbH-16)/2+lh*.8);c.textAlign='left';
-  }else if(ph>8){
-    const pics=list.map(s=>s.media[s.cover]).filter(Boolean).slice(0,3);
+  const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,soft?shade(col,.45):col);g.addColorStop(1,shade(col,soft?.7:.45));c.fillStyle=g;rr(c,x+2,y+2,w-4,tbH,[6,6,0,0]);c.fill();
+  const bx=x+w-tbH*.9;c.fillStyle='#f6f2fd';rr(c,bx,y+tbH*.22,tbH*.66,tbH*.6,3);c.fill();c.fillStyle=shade(col,-.3);c.font=`400 ${Math.round(tbH*.62)}px "Jersey 10"`;c.textAlign='center';c.textBaseline='middle';c.fillText('×',bx+tbH*.33,y+tbH*.54);c.textAlign='left';
+}
+// one card = one show (all its nights); empty months get a soft "no show" card
+function showCardDraw(c,x,y,w,h,mo,s){
+  const col=S.color,tbH=Math.max(28,Math.round(Math.min(w,h)*.11));
+  c.save();
+  if(!s){
+    c.globalAlpha=.82;frameBox(c,x,y,w,h,tbH,col,true);
+    c.fillStyle='#fff';c.font=`400 ${Math.round(tbH*.78)}px "Jersey 10"`;c.textBaseline='middle';c.fillText(MON[mo-1].toUpperCase(),x+10,y+2+tbH/2);
+    const px=x+8,py=y+tbH+8,pw=w-16,ph=h-tbH-16;c.fillStyle='#f6f2fc';c.fillRect(px,py,pw,ph);c.textAlign='center';c.fillStyle=shade(col,.1);
+    c.font=`400 ${Math.max(18,Math.round(w*.094))}px "Jersey 10"`;c.fillText('✧ no show this month ✧',px+pw/2,py+ph/2-w*.03);
+    c.font=`500 ${Math.max(12,Math.round(w*.055))}px "Noto Sans"`;c.fillStyle='#9a8fbd';c.fillText('saving up for tickets',px+pw/2,py+ph/2+w*.06);
+    c.restore();return;
+  }
+  frameBox(c,x,y,w,h,tbH,col,false);
+  c.fillStyle='#fff';c.textBaseline='middle';c.font=`400 ${Math.round(tbH*.78)}px "Jersey 10"`;const mt=MON[mo-1].toUpperCase();c.fillText(mt,x+10,y+2+tbH/2);const mw=c.measureText(mt).width;
+  c.fillText(fitText(c,'♡ '+s.artist,w-mw-tbH*1.6-24,`400 ${'$'}px "Jersey 10","Noto Sans KR"`,Math.round(tbH*.65)),x+mw+18,y+2+tbH/2);
+  const pw=w-16,px=x+8;
+  const lh=Math.max(15,Math.round(w*.058));
+  c.font=`700 ${Math.round(lh*1.02)}px "Noto Sans","Noto Sans KR"`;const tl=wrapLines(c,evTitle(s),pw,2);
+  const capH=Math.round(lh*(tl.length*1.22+1.35)+lh*.5);
+  const py=y+tbH+8,ph=h-tbH-capH-14;
+  if(ph>8){
+    const pics=s.media.length?[s.media[s.cover],...s.media.filter((_,j)=>j!==s.cover)].slice(0,3):[];
     if(pics.length){const sw=(pw-(pics.length-1)*4)/pics.length;pics.forEach((m,i)=>cover(c,m,px+i*(sw+4),py,sw,ph))}
-    else{const g2=c.createLinearGradient(px,py,px+pw,py+ph);g2.addColorStop(0,shade(col,.84));g2.addColorStop(1,shade(col,.62));c.fillStyle=g2;c.fillRect(px,py,pw,ph);c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();const r2=rng(mo*31+list[0].id);for(let k=0;k<6;k++)sparkle(c,px+r2()*pw,py+r2()*ph,5+r2()*9,'rgba(255,255,255,.9)');c.restore();
-      c.textAlign='center';c.fillStyle=shade(col,-.35);c.fillText(fitText(c,list.length===1?list[0].artist:list.map(s=>s.artist).join(' · '),pw*.88,`400 ${'$'}px "Jersey 10","Noto Sans KR"`,Math.round(Math.min(pw*.17,ph*.34)),12),px+pw/2,py+ph*.45);
-      c.font=`600 ${Math.max(11,Math.round(pw*.045))}px "Noto Sans"`;c.fillStyle=shade(col,-.15);c.fillText('★ i was there ★',px+pw/2,py+ph*.45+Math.min(pw*.11,ph*.22));c.textAlign='left'}
+    else{const g2=c.createLinearGradient(px,py,px+pw,py+ph);g2.addColorStop(0,shade(col,.84));g2.addColorStop(1,shade(col,.62));c.fillStyle=g2;c.fillRect(px,py,pw,ph);c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();const r2=rng(mo*31+s.id);for(let k=0;k<6;k++)sparkle(c,px+r2()*pw,py+r2()*ph,5+r2()*9,'rgba(255,255,255,.9)');c.restore();
+      c.textAlign='center';c.fillStyle=shade(col,-.35);c.fillText(fitText(c,s.artist,pw*.88,`400 ${'$'}px "Jersey 10","Noto Sans KR"`,Math.round(Math.min(pw*.19,ph*.36)),14),px+pw/2,py+ph*.45);
+      c.font=`600 ${Math.max(11,Math.round(pw*.045))}px "Noto Sans"`;c.fillStyle=shade(col,-.15);c.fillText(s.ds.length>1?`★ ${s.ds.length} nights ★`:'★ i was there ★',px+pw/2,py+ph*.45+Math.min(pw*.12,ph*.24));c.textAlign='left'}
   }
-  if(!empty){
-    c.textBaseline='alphabetic';let cy=y+h-capH;
-    if(list.length===1){const s=list[0];cy+=lh*1.25;c.fillStyle='#2f2752';c.fillText(fitText(c,s.tour,pw,`700 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*1.05)),px,cy);cy+=lh*1.2;c.fillStyle='#6f6494';c.fillText(fitText(c,[shortDate(s.d),s.city,s.venue].filter(Boolean).join(' · '),pw,`500 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*.85)),px,cy)}
-    else{for(const s of list.slice(0,3)){cy+=lh*1.3;const d=shortDate(s.d)+'  ';c.font=`700 ${Math.round(lh*.85)}px "Noto Sans"`;c.fillStyle=col;c.fillText(d,px,cy);const dw=c.measureText(d).width;c.fillStyle='#2f2752';c.fillText(fitText(c,s.artist+(s.city?' · '+s.city:''),pw-dw,`600 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*.85)),px+dw,cy)}
-      if(list.length>3){cy+=lh*1.3;c.fillStyle='#8a7fb0';c.font=`600 ${Math.round(lh*.8)}px "Noto Sans"`;c.fillText(`+ ${list.length-3} more`,px,cy)}}
-  }
+  c.textBaseline='alphabetic';let cy=y+h-capH+lh*.35;
+  c.fillStyle='#2f2752';c.font=`700 ${Math.round(lh*1.02)}px "Noto Sans","Noto Sans KR"`;for(const l of tl){cy+=lh*1.22;c.fillText(l,px,cy)}
+  cy+=lh*1.25;const dt=fmtNights(s.ds);c.font=`700 ${Math.round(lh*.85)}px "Noto Sans"`;c.fillStyle=col;c.fillText(dt,px,cy);const dw=c.measureText(dt+'  ').width;
+  if(s.venue){c.fillStyle='#6f6494';c.fillText(fitText(c,'· '+s.venue,pw-dw,`500 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*.85)),px+dw,cy)}
   c.restore();
 }
-function stats(){const sh=S.shows;const a=new Set(sh.map(s=>s.artist)).size,ci=new Set(sh.map(s=>s.city).filter(Boolean)).size,mo=new Set(sh.map(s=>s.m)).size;return [`${sh.length} show${sh.length===1?'':'s'}`,`${a} artist${a===1?'':'s'}`,`${ci} cit${ci===1?'y':'ies'}`,`${mo} month${mo===1?'':'s'} on tour`].join('  ✦  ')}
+function stats(){const sh=S.shows;const n=nights(),a=new Set(sh.map(s=>s.artist)).size,ci=new Set(sh.map(s=>s.city).filter(Boolean)).size,mo=new Set(sh.map(s=>s.m)).size;return [`${n} night${n===1?'':'s'}`,`${a} artist${a===1?'':'s'}`,`${ci} cit${ci===1?'y':'ies'}`,`${mo} month${mo===1?'':'s'} on tour`].join('  ✦  ')}
 function header(c,W,H,top){
   const font=TF[S.font];c.textAlign='center';c.textBaseline='alphabetic';
   const pixT=S.font==='pix';const ts=Math.round(W*(pixT?.085:.066));const t=fitText(c,S.title||' ',W*.86,`${pixT?400:700} ${'$'}px ${font},"Noto Sans KR"`,ts,28);
@@ -492,7 +557,8 @@ function drawFrame(c,W,H){
   const y=header(c,W,H,Math.round(H*.035));
   const months=visibleMonths();
   if(!months.length){c.textAlign='center';c.fillStyle='#6f6494';c.font=`400 ${Math.round(1.3*(Math.round(W*.03)))}px "Jersey 10"`;c.fillText('bring a month back to start ♡',W/2,H/2);c.textAlign='left'}
-  layout(months.length,W,H,y+Math.round(W*.012),Math.round(W*.07)).forEach((b,i)=>monthCard(c,b[0],b[1],b[2],b[3],months[i],inMonth(months[i])));
+  const cards=[];for(const m of months){const l=inMonth(m);if(l.length)l.forEach(s=>cards.push([m,s]));else cards.push([m,null])}
+  layout(cards.length,W,H,y+Math.round(W*.012),Math.round(W*.07)).forEach((b,i)=>showCardDraw(c,b[0],b[1],b[2],b[3],cards[i][0],cards[i][1]));
   c.textAlign='center';c.fillStyle=dark()?'#e9e3ff':'#3a2f66';c.font=`400 ${Math.round(1.3*(Math.round(W*.022)))}px "Jersey 10"`;c.fillText(`concert.zip  ♡  2026${S.name?'  ·  '+S.name:''}`,W/2,H-Math.round(W*.028));c.textAlign='left';
 }
 const cv=$('#cv'),ctx=cv.getContext('2d');let raf=0;
