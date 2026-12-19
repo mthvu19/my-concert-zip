@@ -109,7 +109,7 @@ label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
       <label class="f" for="tTitle">Title</label>
       <input type="text" id="tTitle" value="my 2026 concert replay">
       <label class="f" for="tNote">One-line diary</label>
-      <textarea id="tNote" rows="2">every lightstick, every scream, every sore throat ♡</textarea>
+      <textarea id="tNote" rows="2">Money flies, memories stay ♡</textarea>
       <label class="f" for="tName">Signed by</label>
       <input type="text" id="tName" placeholder="@your_handle">
       <label class="f">Background</label>
@@ -256,9 +256,9 @@ const dataReady=Promise.all([['data/kpop.txt','k'],['data/global.txt','g']].map(
 const SIZES={post:[1080,1350],story:[1080,1920],square:[1080,1080]};
 const BGS=[['dream','Dreamy'],['pink','Pink grid'],['blue','Blue grid'],['lilac','Lilac check'],['night','Starry'],['photo','My photo']];
 const SWATCH=['#5b44a8','#d9629b','#4aa3c9','#6bb08a','#e3a948','#2f2752','#a58be0','#ef7f87','#8fb6e6','#f4c7dc'];
-const S={title:'my 2026 concert replay',note:'every lightstick, every scream, every sore throat ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,shows:[],hidden:[]};
+const S={title:'my 2026 concert replay',note:'Money flies, memories stay ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,shows:[],hidden:[]};
 let bgImg=null,uid=1;
-try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){Object.assign(S,sv,{shows:(sv.shows||[]).map(s=>({...s,m:s.m||monOf(s.d)||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){if(sv.note==='every lightstick, every scream, every sore throat ♡')delete sv.note;Object.assign(S,sv,{shows:(sv.shows||[]).map(s=>({...s,m:s.m||monOf(s.d)||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
 const persist=()=>{try{localStorage.setItem('czip26',JSON.stringify({...S,shows:S.shows.map(({media,cover,...r})=>r)}))}catch(e){}};
 const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.d||'').localeCompare(b.d||''));
 const visibleMonths=()=>[...Array(12)].map((_,i)=>i+1).filter(m=>!S.hidden.includes(m));
@@ -474,7 +474,7 @@ function stats(){const sh=S.shows;const a=new Set(sh.map(s=>s.artist)).size,ci=n
 function header(c,W,H,top){
   const font=TF[S.font];c.textAlign='center';c.textBaseline='alphabetic';
   const ts=Math.round(W*.066);const t=fitText(c,S.title||' ',W*.86,`700 ${'$'}px ${font},"Noto Sans KR"`,ts,28);
-  c.lineJoin='round';c.lineWidth=Math.round(ts*.18);c.strokeStyle=dark()?'#4b3a8f':'#fff';c.strokeText(t,W/2,top+ts);c.lineWidth=Math.round(ts*.07);c.strokeStyle=S.color;c.strokeText(t,W/2,top+ts);c.fillStyle=dark()?'#fff':shade(S.color,-.35);c.fillText(t,W/2,top+ts);
+  const d=Math.max(3,Math.round(ts*.07));c.fillStyle=dark()?'#2a2160':'#fff';c.fillText(t,W/2+d,top+ts+d);c.fillStyle=dark()?'#8f7be0':shade(S.color,.45);c.fillText(t,W/2+d/2,top+ts+d/2);c.fillStyle=dark()?'#fff':shade(S.color,-.35);c.fillText(t,W/2,top+ts);
   let y=top+ts+Math.round(W*.042);
   if(S.note){c.fillStyle=dark()?'#e9e3ff':'#2a2350';c.fillText(fitText(c,S.note,W*.84,`500 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(W*.025),14),W/2,y);y+=Math.round(W*.044)}
   if(S.stats&&S.shows.length){const st=stats();c.font=`600 ${Math.round(W*.022)}px "Pixelify Sans"`;const tw=c.measureText(st).width+40;c.fillStyle=dark()?'rgba(255,255,255,.14)':'rgba(255,255,255,.82)';rr(c,W/2-tw/2,y-Math.round(W*.029),tw,Math.round(W*.042),99);c.fill();c.fillStyle=dark()?'#fff':shade(S.color,-.25);c.fillText(st,W/2,y);y+=Math.round(W*.035)}
