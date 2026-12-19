@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>concert.zip — 2026 Concert Replay</title>
+<meta name="claude:search" content="A Y2K-style year-end recap maker for concert fans. Fill a 12-month template by picking artist, tour and show date from a built-in 2026 list of K-pop and pop tours, add your own photos, remove empty months, and save one recap picture. Looks like a pastel Windows 98 paint program, like a fandom yearbook or concert diary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4effa;--ink:#3d3459;--mute:#857aa3;--line:#d7cdea;--card:#fdfbff;--chrome:#efe9f7;--pri:#5b44a8;--rose:#d9629b;--pink:#fbe3f0;--sky:#dfeeff;--bar:linear-gradient(90deg,#3b2a7a,#6a4fb0,#9a7dc9);--pix:"Pixelify Sans",monospace;--sans:"Noto Sans","Noto Sans KR",system-ui,sans-serif;--sh:0 14px 45px rgb(80 60 140/.1),5px 5px 0 rgb(190 175 225/.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;background:radial-gradient(at 12% 20%,#f7dff5 0,transparent 50%),radial-gradient(at 90% 65%,#e2e6fb 0,transparent 45%),var(--bg);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(#fff,#f3eefb);box-shadow:inset 0 1px 0 #fff,0 1px 0 #cfc3e6}
+.btn:hover{background:#fff}.btn.pri{background:var(--pri);color:#fff;border-color:#4a3690;box-shadow:inset 0 1px 0 #8a74d0,0 2px 0 #36266f}.btn.pri:hover{background:#6650b8}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.win{background:var(--card);border:1px solid #cbbfe3;border-radius:8px;box-shadow:var(--sh);overflow:hidden}
+.tb{display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;background:var(--bar);color:#fff;font:600 15px var(--pix);letter-spacing:.02em}
+.tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb i{display:grid;place-items:center;width:22px;height:20px;border-radius:3px;background:#f4f0fb;color:#4b3a8a;font:700 12px var(--pix);font-style:normal;box-shadow:inset -1px -1px 0 #b7a9d6}
+.tb button{all:unset;cursor:pointer}
+input[type=text],input[type=date],input[type=search],select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#f7f3fc;font-size:16px}
+textarea{resize:vertical;min-height:64px}
+label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:0 auto;padding:18px 20px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px var(--pix);color:#2f2752;text-decoration:none}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e8dff7;border:1.5px solid #8c74c9;box-shadow:3px 3px 0 #c9bbe8;font-size:20px;color:var(--pri)}
+.logo em{font-style:normal;color:var(--pri)}
+.pill{margin-left:auto;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;white-space:nowrap}
+.pill::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--rose);vertical-align:1px}
+.hero{text-align:center;padding:34px 20px 26px}
+.hero h1{margin:0;font:800 clamp(30px,5vw,48px)/1.08 var(--sans);letter-spacing:-.02em;color:#2f2752}
+.hero h1 span{font-family:var(--pix);font-weight:700;color:var(--pri)}
+.hero p{margin:12px auto 0;max-width:56ch;color:var(--mute)}
+.hero small{display:block;margin-top:8px;color:var(--rose);font-size:13px}
+@media(max-width:560px){.pill{display:none}}
+</style>
+<header class="top">
+  <a class="logo" href="#app"><b>♫</b><span>concert<em>.zip</em></span></a>
+  <span class="pill">2026 year-end edition</span>
+</header>
+<section class="hero">
+  <h1>Every show you screamed at,<br><span>in one frame ✦</span></h1>
+  <p>Pick the artist, the tour and the night — dates and venues are already in. Fill in the months you went to a show, drop in your blurry concert photos, and save your 2026 replay as one picture.</p>
+  <small>♡ your photos stay on your device. nothing is uploaded.</small>
+</section>
+
+<style>
+#app{max-width:1240px;margin:0 auto 28px;margin-inline:max(12px,calc((100% - 1240px)/2))}
+.menu{display:flex;gap:18px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--chrome);font-size:13.5px}
+.menu u{text-decoration:none}.menu u::first-letter{text-decoration:underline}
+.menu em{margin-left:auto;font-style:normal;color:var(--mute);font-size:12.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--chrome)}
+.tools .sp{flex:1}
+.body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,280px);min-height:640px}
+.pane{background:#fbf9fe;padding:14px;overflow:auto;max-height:860px}
+.pane h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 16px var(--pix);color:#3a2f66}
+.pane h2 small{margin-left:auto;font:500 12px var(--sans);color:var(--mute)}
+.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}
+.stage{background:#e6dff0;display:flex;flex-direction:column;padding:14px;gap:10px}
+.stage .cv{flex:1;display:grid;place-items:center;min-height:420px}
+.stage canvas{display:block;max-width:100%;max-height:780px;height:auto;width:auto;box-shadow:0 10px 30px rgb(60 40 120/.18);border-radius:4px;background:#fff}
+.stage .hint{font-size:12.5px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 12px;min-height:36px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.status{display:flex;gap:16px;padding:6px 14px;border-top:1px solid var(--line);background:var(--chrome);font-size:12.5px;color:var(--mute)}
+.status span:last-child{margin-left:auto}
+@media(max-width:1020px){.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage{grid-column:1/-1;order:-1}.left{border-right:1px solid var(--line)}.right{border-left:0}}
+@media(max-width:640px){.body{grid-template-columns:minmax(0,1fr)}.left{border-right:0;border-bottom:1px solid var(--line)}.menu b,.menu u:nth-child(n+3){display:none}.pane{max-height:none}}
+</style>
+<main id="app" class="win">
+  <div class="tb"><span>♪ my 2026 concert replay — Paint.zip</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true">×</i></div>
+  <div class="menu" aria-hidden="true"><u>File</u><u>Edit</u><u>View</u><u>Memories</u><em>save the feeling ♡</em></div>
+  <div class="tools">
+    <button class="btn pri" id="addBtn">＋ Add a show</button>
+    <button class="btn" id="bgBtn">✿ Background</button>
+    <span class="sp"></span>
+    <button class="btn pri" id="pngBtn">⤓ Save my replay (PNG)</button>
+    
+  </div>
+  <div class="body">
+    <section class="pane left" aria-labelledby="shH">
+      <h2 id="shH">♡ My 2026 <small id="shCount">0 shows</small></h2>
+      <div class="mtools"><button class="btn" id="hideEmpty">✕ Remove empty months</button><button class="btn" id="restore" hidden>↺ Bring back all months</button></div>
+      <div id="shows"></div>
+    </section>
+    <section class="stage" aria-label="Recap preview">
+      <div class="hint">
+        <div class="seg" role="group" aria-label="Frame size"><button data-size="post" aria-pressed="true">Post 4:5</button><button data-size="story" aria-pressed="false">Story 9:16</button><button data-size="square" aria-pressed="false">Square</button></div>
+        <span>✧ fill the months you went to a show · tap a photo to make it the cover</span>
+      </div>
+      <div class="cv"><canvas id="cv" width="1080" height="1350" aria-label="Recap frame preview"></canvas></div>
+    </section>
+    <section class="pane right" aria-labelledby="cuH">
+      <h2 id="cuH">✦ Decorate</h2>
+      <label class="f" for="tTitle">Title</label>
+      <input type="text" id="tTitle" value="my 2026 concert replay">
+      <label class="f" for="tNote">One-line diary</label>
+      <textarea id="tNote" rows="2">every lightstick, every scream, every sore throat ♡</textarea>
+      <label class="f" for="tName">Signed by</label>
+      <input type="text" id="tName" placeholder="@your_handle">
+      <label class="f">Background</label>
+      <div class="bgs" id="bgs"></div>
+      <input type="file" id="bgFile" accept="image/*" class="sr">
+      <label class="f">Frame colour</label>
+      <div class="sw" id="sw"></div>
+      <label class="f">Title font</label>
+      <div class="seg" role="group" aria-label="Title font" id="fontSeg"><button data-font="pix" aria-pressed="true">Pixel</button><button data-font="round" aria-pressed="false">Bubbly</button><button data-font="hand" aria-pressed="false">Handwritten</button></div>
+      <label class="f" for="tStats"><input type="checkbox" id="tStats" checked> Show my stats line</label>
+      <p class="tip">Months with no show say “no show this month”. Remove them one by one with ✕, or all at once at the top of the list.</p>
+    </section>
+  </div>
+  <div class="status"><span id="stA">0 photos</span><span id="stB">12 months</span><span>♡ 2026</span></div>
+</main>
+<style>
+.bgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bgs button{aspect-ratio:4/3;border:1.5px solid var(--line);border-radius:6px;padding:0;overflow:hidden;position:relative;background-size:cover;font-size:11px;color:#5b4d86}
+.bgs button[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 2px #cbbcf0}
+.bgs button[aria-pressed=true]::after{content:"✓";position:absolute;right:4px;bottom:3px;width:18px;height:18px;border-radius:4px;background:var(--pri);color:#fff;font-size:12px;line-height:18px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:32px;height:32px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.mtools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mtools .btn{min-height:34px;font-size:12.5px;padding:4px 10px}
+.mo{border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:8px;overflow:hidden}
+.mo>header{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;background:linear-gradient(90deg,#efe6fb,#fbe8f3);font:700 14px var(--pix);color:#3a2f66}
+.mo>header span{flex:1}.mo>header small{font:500 11.5px var(--sans);color:var(--mute);margin-right:4px}
+.mo>header button{border:1px solid var(--line);background:#fff;border-radius:4px;min-width:30px;height:28px;font-size:13px;color:#6a5aa0}
+.mo .ad{display:block;width:calc(100% - 16px);margin:8px;min-height:38px;border:1.5px dashed #cfc2ec;background:#faf7ff;border-radius:6px;color:var(--pri);font-size:13px}
+.mo .sh{margin:8px;border-radius:6px}
+.gone{font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.gone button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:2px 10px;min-height:30px;margin:3px 2px;font-size:12.5px}
+.mchips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}.mchips button{border:1px solid var(--line);background:#fff;border-radius:5px;min-width:42px;min-height:32px;font:600 12px var(--pix)}.mchips button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tip{font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+.empty{border:1.5px dashed var(--line);border-radius:8px;padding:18px;text-align:center;color:var(--mute);font-size:13.5px}
+.empty button{margin-top:10px}
+.sh{border:1px solid var(--line);border-radius:7px;background:#fff;margin-bottom:10px;overflow:hidden}
+.sh header{display:flex;gap:6px;align-items:center;padding:5px 6px 5px 10px;background:#f7f3fc;font:600 13.5px var(--pix);color:#3a2f66}
+.sh header span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh header button{border:0;background:#fff;border-radius:4px;width:26px;height:26px;font-size:12px;color:#6a5aa0}
+.sh .m{padding:8px 10px;font-size:12.5px;color:#5b5178}
+.sh .m b{display:block;color:var(--ink);font-size:13.5px}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.thumbs button{position:relative;width:52px;height:52px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:#eee}
+.thumbs button.cov{border-color:var(--rose)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button em{position:absolute;left:2px;bottom:2px;font:600 9px var(--sans);font-style:normal;background:rgb(0 0 0/.55);color:#fff;border-radius:3px;padding:0 3px}
+.thumbs .add{display:grid;place-items:center;border:1.5px dashed #c4b6e6;background:#faf7ff;color:var(--pri);font-size:20px;cursor:pointer}
+.thumbs .x{position:absolute;top:0;right:0;width:16px;height:16px;line-height:14px;font-size:11px;background:rgb(0 0 0/.55);color:#fff;border-radius:0 0 0 4px}
+.sh input.nt{border:0;border-top:1px dashed var(--line);border-radius:0;background:#fffafd;min-height:36px;font-size:14px}
+</style>
+
+<style>
+.how{max-width:1240px;margin:0 auto;padding:10px 20px 30px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;color:#4b4170;font-size:14px}
+.how b{font:600 14px var(--pix);color:var(--pri);border:1px solid var(--line);background:#fff;border-radius:5px;padding:2px 8px;margin-right:6px}
+.how i{color:#b4a7d6;font-style:normal}
+.src{max-width:820px;margin:0 auto 40px;padding:0 20px;font-size:13px;color:var(--mute);text-align:center}
+.src a{color:var(--pri)}
+footer{text-align:center;padding:26px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer b{display:block;font:700 18px var(--pix);color:#3a2f66;margin-bottom:4px}
+</style>
+<div class="how"><span><b>fill</b>your months</span><i>→</i><span><b>drop</b>your concert pics</span><i>→</i><span><b>save</b>your replay</span></div>
+<p class="src">Show lists come from the <a href="https://www.soompi.com/article/1797016wpp/2026-k-pop-tour-masterlist-concerts-fan-meetings-and-more">Soompi 2026 K-pop tour masterlist</a> (updated Nov 5) and the 2026 tour pages on <a href="https://en.wikipedia.org/wiki/Category:2026_concert_tours">Wikipedia</a>. Missing a fan meeting, festival or a smaller artist? Use “Not on the list” and type it in.</p>
+<footer><b>the fandom never ends</b>concert.zip © 2026 · love, save, repeat ✧</footer>
+
+<style>
+dialog{padding:0;border:0;background:transparent;max-width:min(680px,94vw);width:100%}
+dialog::backdrop{background:rgb(60 45 110/.35);backdrop-filter:blur(2px)}
+dialog .win{display:flex;flex-direction:column;max-height:86vh}
+.dlg{padding:14px;overflow:auto}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:10px;color:var(--mute)}
+.crumb button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12.5px;min-height:30px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;min-height:34px;font-size:13px}
+.chips button:hover,.list button:hover{border-color:var(--pri)}
+.list{display:grid;gap:6px;margin-top:8px}
+.list button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 12px;min-height:48px}
+.list button>span:first-child{flex:1}
+.list small{color:var(--mute);font-size:12px}
+.tag{font:600 11px var(--sans);padding:2px 7px;border-radius:99px;background:var(--sky);color:#3b5a90;white-space:nowrap}
+.tag.k{background:var(--pink);color:#9b3a6c}
+.tag.up{background:#fff3d6;color:#8a6410}
+.list button.on{border-color:var(--rose);background:#fff6fb}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.foot{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);background:var(--chrome)}
+.foot .l{margin-right:auto;font-size:12.5px;color:var(--mute);align-self:center}
+.prog{height:16px;border:1px solid #b9a9de;border-radius:3px;background:#fff;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#6a4fb0 0 12px,#fff 12px 14px)}
+#outBox img,#outBox video{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:4px}
+#outBox p{font-size:13px;color:var(--mute);text-align:center}
+</style>
+<dialog id="pick" aria-labelledby="pickT">
+  <div class="win">
+    <div class="tb"><span id="pickT">find_a_show.exe</span><button aria-label="Close" data-close><i>×</i></button></div>
+    <div class="dlg" id="pickBody"></div>
+  </div>
+</dialog>
+<dialog id="out" aria-labelledby="outT">
+  <div class="win">
+    <div class="tb"><span id="outT">saved ♡</span><button aria-label="Close" data-close><i>×</i></button></div>
+    <div class="dlg" id="outBox"></div>
+    <div class="foot"><button class="btn pri" id="outSave">⤓ Download</button><button class="btn" data-close>Close</button></div>
+  </div>
+</dialog>
+
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const now=new Date();const todayKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const fmtDate=k=>{if(!k)return'';const[y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);return `${DOW[dt.getDay()]}, ${MON[m-1]} ${d}`};
+const shortDate=k=>{if(!k)return'';const[y,m,d]=k.split('-').map(Number);return `${MON[m-1]} ${d}`};
+const monOf=k=>k?+k.split('-')[1]:0;
+
+/* ---------- tour data ---------- */
+const ARTISTS=new Map();
+const ALIAS={svt:'SEVENTEEN',skz:'Stray Kids',bangtan:'BTS',bp:'BLACKPINK',gd:'BIGBANG',gaga:'Lady Gaga',weeknd:'The Weeknd',hs:'Harry Styles',ari:'Ariana Grande',tomorrowxtogether:'TXT',gidle:'i-dle',lsf:'LE SSERAFIM',bnd:'BOYNEXTDOOR',nct:'NCT 127',bruno:'Bruno Mars',olivia:'Olivia Rodrigo'};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u9fff\uac00-\ud7af]/g,'');
+function parse(txt,cat){
+  for(const line of txt.split('\n')){
+    if(!line.includes('»'))continue;
+    const [head,body]=line.split('»');const [artist,tour]=head.split('¦');
+    const shows=[];
+    for(const seg of body.split(';')){
+      const at=seg.indexOf('@'),hs=seg.lastIndexOf('#');if(at<0)continue;
+      const days=seg.slice(0,at).split(','),city=seg.slice(at+1,hs<0?undefined:hs).trim(),venue=hs<0?'':seg.slice(hs+1).trim();
+      for(const d of days)shows.push({d:`2026-${d.slice(0,2)}-${d.slice(2,4)}`,city,venue});
+    }
+    shows.sort((a,b)=>a.d.localeCompare(b.d));
+    const k=artist.trim();
+    if(!ARTISTS.has(k))ARTISTS.set(k,{name:k,cat,key:norm(k),tours:[]});
+    ARTISTS.get(k).tours.push({name:(tour||'').trim()||'2026 Tour',shows});
+  }
+}
+const dataReady=Promise.all([['data/kpop.txt','k'],['data/global.txt','g']].map(([u,c])=>fetch(u).then(r=>r.ok?r.text():'').then(t=>parse(t,c)).catch(()=>{})));
+
+/* ---------- state ---------- */
+const SIZES={post:[1080,1350],story:[1080,1920],square:[1080,1080]};
+const BGS=[['dream','Dreamy'],['pink','Pink grid'],['blue','Blue grid'],['lilac','Lilac check'],['night','Starry'],['photo','My photo']];
+const SWATCH=['#5b44a8','#d9629b','#4aa3c9','#6bb08a','#e3a948','#2f2752','#a58be0','#ef7f87','#8fb6e6','#f4c7dc'];
+const S={title:'my 2026 concert replay',note:'every lightstick, every scream, every sore throat ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,shows:[],hidden:[]};
+let bgImg=null,uid=1;
+try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){Object.assign(S,sv,{shows:(sv.shows||[]).map(s=>({...s,m:s.m||monOf(s.d)||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
+const persist=()=>{try{localStorage.setItem('czip26',JSON.stringify({...S,shows:S.shows.map(({media,cover,...r})=>r)}))}catch(e){}};
+const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+const visibleMonths=()=>[...Array(12)].map((_,i)=>i+1).filter(m=>!S.hidden.includes(m));
+
+/* ---------- month list UI ---------- */
+function showCard(s){
+  return `<article class="sh" data-id="${s.id}">
+    <header><span>♡ ${esc(s.artist)}</span><button data-act="del" aria-label="Remove show">✕</button></header>
+    <div class="m"><b>${esc(s.tour)}</b>${esc(fmtDate(s.d))}${s.d&&s.city?' · ':''}${esc(s.city)}${s.venue?' · '+esc(s.venue):''}</div>
+    <div class="thumbs">${s.media.map((m,j)=>`<button data-act="cover" data-j="${j}" class="${j===s.cover?'cov':''}" aria-label="Use as cover"><img src="${m.thumb}" alt=""><span class="x" data-act="rm" data-j="${j}" aria-label="Remove photo">×</span></button>`).join('')}
+    <label class="add" style="width:52px;height:52px;border-radius:5px" aria-label="Add photos">＋<input type="file" accept="image/*" multiple class="sr" data-act="file"></label></div>
+    <input class="nt" type="text" id="note-${s.id}" placeholder="a tiny note… (row 3, cried at the encore)" value="${esc(s.note||'')}" data-act="note">
+  </article>`;
+}
+function renderShows(){
+  const box=$('#shows');
+  $('#shCount').textContent=`${S.shows.length} show${S.shows.length===1?'':'s'}`;
+  const ph=S.shows.reduce((a,s)=>a+s.media.length,0),vm=visibleMonths().length;
+  $('#stA').textContent=`${ph} photo${ph===1?'':'s'}`;$('#stB').textContent=`${vm} month${vm===1?'':'s'} in the frame`;
+  $('#restore').hidden=!S.hidden.length;
+  $('#hideEmpty').hidden=!visibleMonths().some(m=>!inMonth(m).length);
+  box.innerHTML=visibleMonths().map(m=>{const list=inMonth(m);return `<section class="mo" data-m="${m}">
+    <header><span>${MON[m-1].toUpperCase()}</span><small>${list.length?list.length+' show'+(list.length>1?'s':''):'no show yet'}</small><button data-act="add" aria-label="Add a show in ${MONL[m-1]}">＋</button><button data-act="hide" aria-label="Remove ${MONL[m-1]} from the frame">✕</button></header>
+    ${list.length?list.map(showCard).join(''):`<button class="ad" data-act="add">＋ add a show in ${MONL[m-1]}</button>`}
+  </section>`}).join('')+(S.hidden.length?`<div class="gone">Removed from the frame: ${S.hidden.slice().sort((a,b)=>a-b).map(m=>`<button data-act="unhide" data-m="${m}">↺ ${MON[m-1]}</button>`).join('')}</div>`:'');
+}
+const findShow=el=>S.shows.find(s=>s.id===+el.closest('.sh')?.dataset.id);
+$('#shows').addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  const m=+(t.dataset.m||t.closest('.mo')?.dataset.m||0);const s=findShow(t);
+  if(a==='add')openPick(m);
+  if(a==='hide'){if(!S.hidden.includes(m))S.hidden.push(m)}
+  if(a==='unhide'){S.hidden=S.hidden.filter(x=>x!==m)}
+  if(a==='del')S.shows=S.shows.filter(x=>x!==s);
+  if(a==='rm'){e.stopPropagation();e.preventDefault();s.media.splice(+t.dataset.j,1);if(s.cover>=s.media.length)s.cover=0}
+  else if(a==='cover')s.cover=+t.dataset.j;
+  if(['hide','unhide','del','rm','cover'].includes(a)){persist();renderShows();draw()}
+});
+$('#shows').addEventListener('change',async e=>{
+  const t=e.target;if(t.dataset.act!=='file')return;const s=findShow(t);
+  for(const f of t.files){const m=await loadImg(f);if(m)s.media.push(m)}
+  t.value='';renderShows();draw();
+});
+$('#shows').addEventListener('input',e=>{const t=e.target;if(t.dataset.act!=='note')return;findShow(t).note=t.value;persist();draw()});
+$('#hideEmpty').onclick=()=>{for(const m of visibleMonths())if(!inMonth(m).length)S.hidden.push(m);persist();renderShows();draw()};
+$('#restore').onclick=()=>{S.hidden=[];persist();renderShows();draw()};
+
+/* ---------- images ---------- */
+async function loadImg(f){
+  if(!f.type.startsWith('image/'))return null;
+  const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(e){return null}
+  // keep a downscaled copy so the page stays light
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));let el=img,w=img.naturalWidth,h=img.naturalHeight;
+  if(k<1){const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);el=c;w=c.width;h=c.height;URL.revokeObjectURL(img.src)}
+  return {el,w,h,thumb:thumbOf(el,w,h)};
+}
+function thumbOf(src,w,h){const c=document.createElement('canvas');c.width=c.height=104;const k=Math.max(104/w,104/h);c.getContext('2d').drawImage(src,(104-w*k)/2,(104-h*k)/2,w*k,h*k);return c.toDataURL('image/jpeg',.8)}
+
+/* ---------- picker ---------- */
+const dlg=$('#pick');let P={};
+function openPick(month=0){P={step:'artist',q:'',tab:'all',month};renderPick();dlg.showModal();setTimeout(()=>$('#q')?.focus(),30)}
+const POP=['BTS','SEVENTEEN','Stray Kids','ATEEZ','EXO','BLACKPINK','BIGBANG','TWICE','aespa','ENHYPEN','TXT','IVE','LE SSERAFIM','BABYMONSTER','Lady Gaga','Bruno Mars','The Weeknd','Harry Styles','Ariana Grande','Olivia Rodrigo','Ed Sheeran'];
+const inM=sh=>!P.month||monOf(sh.d)===P.month;
+const toursOf=a=>a.tours.map((t,i)=>({t,i,shows:t.shows.filter(inM)})).filter(x=>x.shows.length);
+function matches(){
+  const q=norm(P.q),al=ALIAS[q];
+  let arr=[...ARTISTS.values()].filter(a=>(P.tab==='all'||a.cat===P.tab)&&toursOf(a).length);
+  if(q)arr=arr.filter(a=>a.key.includes(q)||(al&&a.name===al)||a.tours.some(t=>norm(t.name).includes(q)));
+  arr.sort((a,b)=>(q?(b.key.startsWith(q)-a.key.startsWith(q)):0)||a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+  return arr;
+}
+function renderPick(){
+  const b=$('#pickBody');
+  $('#pickT').textContent=P.month?`find_a_show.exe — ${MONL[P.month-1]}`:'find_a_show.exe';
+  if(!ARTISTS.size){b.innerHTML='<p>Loading the 2026 tour list…</p>';dataReady.then(()=>dlg.open&&renderPick());return}
+  if(P.step==='artist'){
+    const list=matches();
+    b.innerHTML=`<label class="f" for="q" style="margin-top:0">Who did you see${P.month?' in '+MONL[P.month-1]:''}?</label>
+      <input type="search" id="q" placeholder="Search an artist or tour — e.g. SEVENTEEN, Gaga, Arirang" value="${esc(P.q)}" autocomplete="off">
+      <div class="mchips" role="group" aria-label="Month"><button data-mon="0" aria-pressed="${!P.month}">All</button>${MON.map((n,i)=>`<button data-mon="${i+1}" aria-pressed="${P.month===i+1}">${n}</button>`).join('')}</div>
+      <div class="tabs seg" role="group" aria-label="Filter"><button data-tab="all" aria-pressed="${P.tab==='all'}">All</button><button data-tab="k" aria-pressed="${P.tab==='k'}">K-pop</button><button data-tab="g" aria-pressed="${P.tab==='g'}">US / UK &amp; global</button></div>
+      ${P.q?'':`<div class="chips">${POP.filter(n=>ARTISTS.has(n)&&toursOf(ARTISTS.get(n)).length).map(n=>`<button data-artist="${esc(n)}">${esc(n)}</button>`).join('')}</div>`}
+      <div class="list">${list.slice(0,60).map(a=>`<button data-artist="${esc(a.name)}"><span><b>${esc(a.name)}</b><br><small>${esc(toursOf(a).map(x=>x.t.name).join(' · '))}</small></span><span class="tag ${a.cat==='k'?'k':''}">${a.cat==='k'?'K-pop':'Global'}</span></button>`).join('')}
+      ${list.length>60?`<p style="font-size:12.5px;color:var(--mute)">${list.length-60} more — keep typing to narrow it down.</p>`:''}
+      ${!list.length?`<p style="color:var(--mute)">No match${P.month?' with a show in '+MONL[P.month-1]:''} on the 2026 list.</p>`:''}
+      <button data-manual style="justify-content:center;border-style:dashed">✎ Not on the list — type my show in</button></div>`;
+    const q=$('#q');q.addEventListener('input',()=>{P.q=q.value;const pos=q.selectionStart;renderPick();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)});
+  }
+  if(P.step==='tour'){
+    const tl=toursOf(ARTISTS.get(P.artist));
+    if(tl.length===1){P.tour=tl[0].i;P.step='show';return renderPick()}
+    b.innerHTML=crumb()+`<div class="list">${tl.map(({t,i,shows})=>`<button data-tour="${i}"><span><b>${esc(t.name)}</b><br><small>${shows.length} show${shows.length>1?'s':''} · ${esc(shortDate(shows[0].d))} – ${esc(shortDate(shows.at(-1).d))}</small></span>›</button>`).join('')}</div>`;
+  }
+  if(P.step==='show'){
+    const a=ARTISTS.get(P.artist),t=a.tours[P.tour];
+    const pool=t.shows.filter(inM);const cities=[...new Set(pool.map(s=>s.city))];
+    const sel=pool.filter(s=>!P.city||s.city===P.city);
+    b.innerHTML=crumb()+`<p style="margin:0 0 6px">Which night were you there?</p>
+      ${cities.length>6?`<label class="f" for="cityF">City</label><select id="cityF"><option value="">All ${cities.length} cities</option>${cities.map(c=>`<option ${c===P.city?'selected':''}>${esc(c)}</option>`).join('')}</select>`:''}
+      <div class="list">${sel.map(s=>{const i=t.shows.indexOf(s);const taken=S.shows.some(x=>x.artist===a.name&&x.d===s.d&&x.city===s.city);return `<button data-show="${i}" class="${taken?'on':''}"><span><b>${esc(fmtDate(s.d))}</b> · ${esc(s.city)}<br><small>${esc(s.venue||'Venue TBA')}</small></span>${taken?'<span class="tag k">added</span>':s.d>todayKey?'<span class="tag up">upcoming</span>':''}</button>`}).join('')}
+      <button data-manual style="justify-content:center;border-style:dashed">✎ My date isn't here</button></div>`;
+    $('#cityF')?.addEventListener('change',e=>{P.city=e.target.value;renderPick()});
+  }
+  if(P.step==='manual'){
+    const mm=String(P.month||1).padStart(2,'0'),last=new Date(2026,P.month||12,0).getDate();
+    b.innerHTML=`<form id="mf"><div class="grid2">
+      <div><label class="f" for="mA">Artist</label><input type="text" id="mA" required value="${esc(P.artist||'')}" placeholder="e.g. Wren Evans"></div>
+      <div><label class="f" for="mT">Show name</label><input type="text" id="mT" value="${esc(P.artist&&P.tour!=null?ARTISTS.get(P.artist)?.tours[P.tour]?.name:'')}" placeholder="Tour, fan meeting, festival…"></div>
+      <div><label class="f" for="mD">Date</label><input type="date" id="mD" required min="${P.month?`2026-${mm}-01`:'2026-01-01'}" max="${P.month?`2026-${mm}-${last}`:'2026-12-31'}" value="${P.month?`2026-${mm}-01`:''}"></div>
+      <div><label class="f" for="mK">Type</label><select id="mK"><option>Concert</option><option>Fan meeting</option><option>Fansign / fancall</option><option>Festival</option><option>Showcase</option></select></div>
+      <div><label class="f" for="mC">City</label><input type="text" id="mC" placeholder="Hanoi"></div>
+      <div><label class="f" for="mV">Venue</label><input type="text" id="mV" placeholder="My Dinh National Stadium"></div>
+      </div><div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-back>Back</button><button class="btn pri">Add show</button></div></form>`;
+    $('#mf').addEventListener('submit',e=>{e.preventDefault();const k=$('#mK').value,d=$('#mD').value;addShow({artist:$('#mA').value.trim(),tour:$('#mT').value.trim()||k,d,city:$('#mC').value.trim(),venue:$('#mV').value.trim()})});
+  }
+}
+function crumb(){const a=ARTISTS.get(P.artist);const t=P.step==='show'&&toursOf(a).length>1?a.tours[P.tour].name:'';return `<div class="crumb"><button data-back>‹ Back</button><b style="color:var(--ink)">${esc(a.name)}</b>${t?' / '+esc(t):''}${P.month?' · '+MONL[P.month-1]:''}</div>`}
+dlg.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-close')){dlg.close();return}
+  if(t.dataset.mon!=null){P.month=+t.dataset.mon;renderPick()}
+  else if(t.dataset.tab){P.tab=t.dataset.tab;renderPick()}
+  else if(t.dataset.artist){P.artist=t.dataset.artist;P.step='tour';P.city='';renderPick()}
+  else if(t.dataset.tour){P.tour=+t.dataset.tour;P.step='show';P.city='';renderPick()}
+  else if(t.dataset.show){const a=ARTISTS.get(P.artist),tr=a.tours[P.tour],s=tr.shows[+t.dataset.show];addShow({artist:a.name,tour:tr.name,d:s.d,city:s.city,venue:s.venue})}
+  else if(t.hasAttribute('data-manual')){P.step='manual';renderPick()}
+  else if(t.hasAttribute('data-back')){P.step=P.step==='show'&&toursOf(ARTISTS.get(P.artist)||{tours:[]}).length>1?'tour':'artist';renderPick()}
+});
+function addShow(s){
+  if(!s.artist)return;
+  const m=monOf(s.d)||P.month||1;
+  S.shows.push({id:uid++,...s,m,note:'',media:[],cover:0});
+  S.hidden=S.hidden.filter(x=>x!==m);
+  persist();dlg.close();renderShows();draw();
+  const id=uid-1;setTimeout(()=>{const el=$(`.sh[data-id="${id}"]`);el?.scrollIntoView({block:'nearest'});el?.animate?.([{background:'#fde3f0'},{background:'#fff'}],900)},60);
+}
+$('#addBtn').onclick=()=>openPick(0);
+
+/* ---------- decorate ---------- */
+const thumbCss={pink:'background:repeating-linear-gradient(0deg,#f5bfd9 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#f5bfd9 0 1px,#fde7f2 1px 12px)',blue:'background:repeating-linear-gradient(0deg,#a9cdee 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#a9cdee 0 1px,#e5f2ff 1px 12px)',dream:'background:linear-gradient(160deg,#f9d7ef,#d9d2fb 55%,#c9e6ff)',lilac:'background:repeating-conic-gradient(#e6dcfa 0 25%,#f6f1ff 0 50%) 0 0/16px 16px',night:'background:radial-gradient(circle at 30% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px),linear-gradient(#1d1747,#4a3a8c)',photo:'background:#f4eefc;border-style:dashed'};
+$('#bgs').innerHTML=BGS.map(([k,n])=>`<button data-bg="${k}" aria-pressed="${S.bg===k}" title="${n}" aria-label="${n}" style="${thumbCss[k]}">${k==='photo'?'＋ photo':''}</button>`).join('');
+$('#bgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bg==='photo'&&!bgImg){$('#bgFile').click();return}S.bg=b.dataset.bg;syncPressed();persist();draw()};
+$('#bgBtn').onclick=()=>{const n=bgImg?BGS.length:BGS.length-1;const i=BGS.findIndex(x=>x[0]===S.bg);S.bg=BGS[(i+1)%n][0];syncPressed();persist();draw()};
+$('#bgFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=await loadImg(f);if(m){bgImg=m;S.bg='photo';const b=$('[data-bg=photo]');b.style.background=`center/cover url(${m.thumb})`;b.textContent='';syncPressed();draw()}};
+$('#sw').innerHTML=SWATCH.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${S.color===c}"></button>`).join('');
+$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.color=b.dataset.c;syncPressed();persist();draw()};
+$('#fontSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.font=b.dataset.font;syncPressed();persist();loadFonts().then(draw)};
+$$('[data-size]').forEach(b=>b.onclick=()=>{S.size=b.dataset.size;syncPressed();persist();draw()});
+for(const [id,k] of [['tTitle','title'],['tNote','note'],['tName','name']]){$('#'+id).value=S[k];$('#'+id).addEventListener('input',e=>{S[k]=e.target.value;persist();draw()})}
+$('#tStats').checked=S.stats;$('#tStats').onchange=e=>{S.stats=e.target.checked;persist();draw()};
+function syncPressed(){$$('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===S.bg));$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.color));$$('#fontSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.font===S.font));$$('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===S.size))}
+$$('dialog [data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+
+/* ---------- drawing ---------- */
+const TF={pix:'"Pixelify Sans"',round:'"Fredoka"',hand:'"Gaegu"'};
+function loadFonts(){
+  if(!document.getElementById('xf')){const l=document.createElement('link');l.id='xf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Gaegu:wght@700&display=swap';document.head.appendChild(l)}
+  return Promise.all(['700 40px "Pixelify Sans"','600 20px "Pixelify Sans"','600 40px "Fredoka"','700 40px "Gaegu"','700 20px "Noto Sans"','500 20px "Noto Sans"','700 20px "Noto Sans KR"'].map(f=>document.fonts.load(f).catch(()=>{})));
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function shade(h,k){const n=parseInt(h.slice(1),16);const f=v=>Math.round(Math.min(255,Math.max(0,k<0?v*(1+k):v+(255-v)*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function sparkle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill()}
+function heart(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.75,x,y+s);c.bezierCurveTo(x,y+s*.75,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+function cloud(c,x,y,s){const g=(cx,cy,r)=>{const gr=c.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.beginPath();c.arc(cx,cy,r,0,7);c.fill()};[[0,0,1],[.8,.15,.8],[-.8,.2,.75],[.35,-.35,.75],[-.4,-.25,.6]].forEach(([a,b,r])=>g(x+a*s,y+b*s,r*s))}
+function rng(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647}
+function drawBg(c,W,H){
+  const r=rng(7);
+  if(S.bg==='pink'||S.bg==='blue'){const [bg,ln]=S.bg==='pink'?['#fde7f2','#f3bfd8']:['#e6f2ff','#a9cdee'];c.fillStyle=bg;c.fillRect(0,0,W,H);c.strokeStyle=ln;c.lineWidth=2;for(let x=0;x<W;x+=48){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke()}for(let y=0;y<H;y+=48){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke()}
+    for(let i=0;i<12;i++)(i%2?sparkle(c,r()*W,r()*H,10+r()*10,S.bg==='pink'?'#f59ac4':'#7fb2e6'):heart(c,r()*W,r()*H,18+r()*14,S.bg==='pink'?'#f7a8cc':'#9cc4ee'))}
+  else if(S.bg==='lilac'){c.fillStyle='#f6f1ff';c.fillRect(0,0,W,H);c.fillStyle='#e8defb';for(let y=0;y<H;y+=40)for(let x=(y/40%2)*40;x<W;x+=80)c.fillRect(x,y,40,40);for(let i=0;i<14;i++)sparkle(c,r()*W,r()*H,9+r()*12,i%2?'#b79ce8':'#fff')}
+  else if(S.bg==='night'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#15113a');g.addColorStop(1,'#4b3a8f');c.fillStyle=g;c.fillRect(0,0,W,H);for(let i=0;i<160;i++){c.fillStyle=`rgba(255,255,255,${.3+r()*.7})`;c.fillRect(r()*W,r()*H,2,2)}for(let i=0;i<10;i++)sparkle(c,r()*W,r()*H,8+r()*14,'#fff7c8')}
+  else if(S.bg==='photo'&&bgImg){const k=Math.max(W/bgImg.w,H/bgImg.h);c.drawImage(bgImg.el,(W-bgImg.w*k)/2,(H-bgImg.h*k)/2,bgImg.w*k,bgImg.h*k);c.fillStyle='rgba(255,255,255,.28)';c.fillRect(0,0,W,H)}
+  else{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fbd3ec');g.addColorStop(.55,'#d9d0fb');g.addColorStop(1,'#c4e3ff');c.fillStyle=g;c.fillRect(0,0,W,H);for(let i=0;i<6;i++)cloud(c,r()*W,r()*H,70+r()*60);for(let i=0;i<16;i++)(i%3?sparkle(c,r()*W,r()*H,7+r()*12,'rgba(255,255,255,.95)'):heart(c,r()*W,r()*H,16+r()*12,'rgba(255,170,215,.8)'))}
+}
+const dark=()=>S.bg==='night';
+function fitText(c,txt,max,font,size,min=11){let s=size;c.font=font.replace('$',s);while(c.measureText(txt).width>max&&s>min){s-=1;c.font=font.replace('$',s)}if(c.measureText(txt).width>max){while(txt.length>2&&c.measureText(txt+'…').width>max)txt=txt.slice(0,-1);txt+='…'}return txt}
+function cover(c,m,x,y,w,h){const k=Math.max(w/m.w,h/m.h);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(m.el,x+(w-m.w*k)/2,y+(h-m.h*k)/2,m.w*k,m.h*k);c.restore()}
+
+function monthCard(c,x,y,w,h,mo,list){
+  const col=S.color,empty=!list.length,tbH=Math.max(28,Math.round(Math.min(w,h)*.11));
+  const lines=Math.min(list.length,3)+(list.length>3?1:0);
+  const lh=Math.max(16,Math.round(w*.062));const capH=empty?0:Math.round(lh*(list.length===1?2.9:lines*1.4+.9));
+  c.save();
+  c.globalAlpha=empty?.82:1;
+  c.fillStyle='rgba(60,40,120,.2)';rr(c,x+6,y+6,w,h,8);c.fill();
+  c.fillStyle='#fff';rr(c,x,y,w,h,8);c.fill();c.strokeStyle=shade(col,-.2);c.lineWidth=2.5;c.stroke();
+  const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,empty?shade(col,.45):col);g.addColorStop(1,shade(col,empty?.7:.45));c.fillStyle=g;rr(c,x+2,y+2,w-4,tbH,[6,6,0,0]);c.fill();
+  c.textBaseline='middle';c.fillStyle='#fff';
+  c.font=`700 ${Math.round(tbH*.6)}px "Pixelify Sans"`;const mt=MON[mo-1].toUpperCase();c.fillText(mt,x+10,y+2+tbH/2);const mw=c.measureText(mt).width;
+  if(!empty){const who=list.length===1?list[0].artist:`${list.length} shows`;c.fillText(fitText(c,'♡ '+who,w-mw-tbH*1.6-24,`600 ${'$'}px "Pixelify Sans","Noto Sans KR"`,Math.round(tbH*.5)),x+mw+18,y+2+tbH/2)}
+  const bx=x+w-tbH*.9;c.fillStyle='#f6f2fd';rr(c,bx,y+tbH*.22,tbH*.66,tbH*.6,3);c.fill();c.fillStyle=shade(col,-.3);c.font=`700 ${Math.round(tbH*.48)}px "Pixelify Sans"`;c.textAlign='center';c.fillText('×',bx+tbH*.33,y+tbH*.54);c.textAlign='left';
+  const px=x+8,py=y+tbH+8,pw=w-16,ph=h-tbH-capH-14;
+  if(empty){
+    c.fillStyle='#f6f2fc';c.fillRect(px,py,pw,h-tbH-16);c.textAlign='center';c.fillStyle=shade(col,.1);
+    c.font=`600 ${Math.max(14,Math.round(w*.072))}px "Pixelify Sans"`;c.fillText('✧ no show this month ✧',px+pw/2,py+(h-tbH-16)/2-lh*.4);
+    c.font=`500 ${Math.max(12,Math.round(w*.055))}px "Noto Sans"`;c.fillStyle='#9a8fbd';c.fillText('saving up for tickets',px+pw/2,py+(h-tbH-16)/2+lh*.8);c.textAlign='left';
+  }else if(ph>8){
+    const pics=list.map(s=>s.media[s.cover]).filter(Boolean).slice(0,3);
+    if(pics.length){const sw=(pw-(pics.length-1)*4)/pics.length;pics.forEach((m,i)=>cover(c,m,px+i*(sw+4),py,sw,ph))}
+    else{const g2=c.createLinearGradient(px,py,px+pw,py+ph);g2.addColorStop(0,shade(col,.84));g2.addColorStop(1,shade(col,.62));c.fillStyle=g2;c.fillRect(px,py,pw,ph);c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();const r2=rng(mo*31+list[0].id);for(let k=0;k<6;k++)sparkle(c,px+r2()*pw,py+r2()*ph,5+r2()*9,'rgba(255,255,255,.9)');c.restore();
+      c.textAlign='center';c.fillStyle=shade(col,-.35);c.fillText(fitText(c,list.length===1?list[0].artist:list.map(s=>s.artist).join(' · '),pw*.88,`700 ${'$'}px "Pixelify Sans","Noto Sans KR"`,Math.round(Math.min(pw*.13,ph*.26)),12),px+pw/2,py+ph*.45);
+      c.font=`600 ${Math.max(11,Math.round(pw*.045))}px "Noto Sans"`;c.fillStyle=shade(col,-.15);c.fillText('★ i was there ★',px+pw/2,py+ph*.45+Math.min(pw*.11,ph*.22));c.textAlign='left'}
+  }
+  if(!empty){
+    c.textBaseline='alphabetic';let cy=y+h-capH;
+    if(list.length===1){const s=list[0];cy+=lh*1.25;c.fillStyle='#2f2752';c.fillText(fitText(c,s.tour,pw,`700 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*1.05)),px,cy);cy+=lh*1.2;c.fillStyle='#6f6494';c.fillText(fitText(c,[shortDate(s.d),s.city,s.venue].filter(Boolean).join(' · '),pw,`500 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*.85)),px,cy)}
+    else{for(const s of list.slice(0,3)){cy+=lh*1.3;const d=shortDate(s.d)+'  ';c.font=`700 ${Math.round(lh*.85)}px "Noto Sans"`;c.fillStyle=col;c.fillText(d,px,cy);const dw=c.measureText(d).width;c.fillStyle='#2f2752';c.fillText(fitText(c,s.artist+(s.city?' · '+s.city:''),pw-dw,`600 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(lh*.85)),px+dw,cy)}
+      if(list.length>3){cy+=lh*1.3;c.fillStyle='#8a7fb0';c.font=`600 ${Math.round(lh*.8)}px "Noto Sans"`;c.fillText(`+ ${list.length-3} more`,px,cy)}}
+  }
+  c.restore();
+}
+function stats(){const sh=S.shows;const a=new Set(sh.map(s=>s.artist)).size,ci=new Set(sh.map(s=>s.city).filter(Boolean)).size,mo=new Set(sh.map(s=>s.m)).size;return [`${sh.length} show${sh.length===1?'':'s'}`,`${a} artist${a===1?'':'s'}`,`${ci} cit${ci===1?'y':'ies'}`,`${mo} month${mo===1?'':'s'} on tour`].join('  ✦  ')}
+function header(c,W,H,top){
+  const font=TF[S.font];c.textAlign='center';c.textBaseline='alphabetic';
+  const ts=Math.round(W*.066);const t=fitText(c,S.title||' ',W*.86,`700 ${'$'}px ${font},"Noto Sans KR"`,ts,28);
+  c.lineJoin='round';c.lineWidth=Math.round(ts*.18);c.strokeStyle=dark()?'#4b3a8f':'#fff';c.strokeText(t,W/2,top+ts);c.lineWidth=Math.round(ts*.07);c.strokeStyle=S.color;c.strokeText(t,W/2,top+ts);c.fillStyle=dark()?'#fff':shade(S.color,-.35);c.fillText(t,W/2,top+ts);
+  let y=top+ts+Math.round(W*.042);
+  if(S.note){c.fillStyle=dark()?'#e9e3ff':'#2a2350';c.fillText(fitText(c,S.note,W*.84,`500 ${'$'}px "Noto Sans","Noto Sans KR"`,Math.round(W*.025),14),W/2,y);y+=Math.round(W*.044)}
+  if(S.stats&&S.shows.length){const st=stats();c.font=`600 ${Math.round(W*.022)}px "Pixelify Sans"`;const tw=c.measureText(st).width+40;c.fillStyle=dark()?'rgba(255,255,255,.14)':'rgba(255,255,255,.82)';rr(c,W/2-tw/2,y-Math.round(W*.029),tw,Math.round(W*.042),99);c.fill();c.fillStyle=dark()?'#fff':shade(S.color,-.25);c.fillText(st,W/2,y);y+=Math.round(W*.035)}
+  c.textAlign='left';return y;
+}
+function layout(n,W,H,top,bottom){
+  const gap=Math.round(W*.022),pad=Math.round(W*.045);const aw=W-pad*2,ah=H-top-bottom;let best=null;
+  for(let cols=1;cols<=4;cols++){const rows=Math.ceil(n/cols);const cw=(aw-gap*(cols-1))/cols,ch=(ah-gap*(rows-1))/rows;const h=Math.min(ch,cw*1.4);const score=Math.min(cw,h/1.1)*(h>=cw*.62?1:.55);if(!best||score>best.score)best={cols,rows,cw,ch:h,score}}
+  const {cols,rows,cw,ch}=best;const y0=top+(ah-(rows*ch+gap*(rows-1)))/2;const out=[];
+  for(let i=0;i<n;i++){const r=Math.floor(i/cols),ci=i%cols,inRow=r===rows-1?n-r*cols:cols;const rowW=inRow*cw+gap*(inRow-1);out.push([pad+(aw-rowW)/2+ci*(cw+gap),y0+r*(ch+gap),cw,ch])}
+  return out;
+}
+function drawFrame(c,W,H){
+  drawBg(c,W,H);
+  const y=header(c,W,H,Math.round(H*.035));
+  const months=visibleMonths();
+  if(!months.length){c.textAlign='center';c.fillStyle='#6f6494';c.font=`600 ${Math.round(W*.03)}px "Pixelify Sans"`;c.fillText('bring a month back to start ♡',W/2,H/2);c.textAlign='left'}
+  layout(months.length,W,H,y+Math.round(W*.012),Math.round(W*.07)).forEach((b,i)=>monthCard(c,b[0],b[1],b[2],b[3],months[i],inMonth(months[i])));
+  c.textAlign='center';c.fillStyle=dark()?'#e9e3ff':'#3a2f66';c.font=`600 ${Math.round(W*.022)}px "Pixelify Sans"`;c.fillText(`concert.zip  ♡  2026${S.name?'  ·  '+S.name:''}`,W/2,H-Math.round(W*.028));c.textAlign='left';
+}
+const cv=$('#cv'),ctx=cv.getContext('2d');let raf=0;
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const [W,H]=SIZES[S.size];if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}drawFrame(ctx,W,H)})}
+
+/* ---------- saving ---------- */
+let pending=null;
+async function save(blob,name){
+  try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:name,data:blob});return}}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+}
+$('#outSave').onclick=()=>pending&&save(pending.blob,pending.name);
+$('#pngBtn').onclick=async()=>{
+  await loadFonts();const [W,H]=SIZES[S.size];const c=document.createElement('canvas');c.width=W;c.height=H;drawFrame(c.getContext('2d'),W,H);
+  c.toBlob(b=>{const name=`concert-replay-2026-${S.size}.png`;pending={blob:b,name};$('#outBox').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="Your 2026 concert replay"><p>If the download doesn't start, press and hold (or right-click) the picture to save it.</p>`;$('#out').showModal();save(b,name)},'image/png');
+};
+
+/* ---------- boot ---------- */
+syncPressed();renderShows();draw();
+loadFonts().then(draw);
+window.claude?.hot?.snapshot?.(()=>({...S,shows:S.shows.map(({media,cover,...r})=>r)}));
+}
+</script>
+</body>
+</html>
