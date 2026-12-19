@@ -505,7 +505,7 @@ function frameBox(c,x,y,w,h,tbH,col,soft){
   const bx=x+w-tbH*.9;c.fillStyle='#f6f2fd';rr(c,bx,y+tbH*.22,tbH*.66,tbH*.6,3);c.fill();c.fillStyle=shade(col,-.3);c.font=`400 ${Math.round(tbH*.62)}px "Jersey 10"`;c.textAlign='center';c.textBaseline='middle';c.fillText('×',bx+tbH*.33,y+tbH*.54);c.textAlign='left';
 }
 // one card = one show (all its nights); empty months get a soft "no show" card
-function showCardDraw(c,x,y,w,h,mo,s){
+function showCardDraw(c,x,y,w,h,mo,s,nameSize){
   const col=S.color,tbH=Math.max(28,Math.round(Math.min(w,h)*.11));
   c.save();
   if(!s){
@@ -522,18 +522,18 @@ function showCardDraw(c,x,y,w,h,mo,s){
   const pw=w-16,px=x+8;
   const lh=Math.max(15,Math.round(w*.058));
   c.font=`700 ${Math.round(lh*1.02)}px "Noto Sans","Noto Sans KR"`;const tl=wrapLines(c,cardTitle(s),pw,2);
-  const capH=Math.round(lh*(tl.length*1.22+1.35)+lh*.5);
+  const capH=Math.round(lh*(2*1.22+1.35)+lh*1.25);
   const py=y+tbH+8,ph=h-tbH-capH-14;
   if(ph>8){
     const pics=s.media.length?[s.media[s.cover],...s.media.filter((_,j)=>j!==s.cover)].slice(0,3):[];
     if(pics.length){const sw=(pw-(pics.length-1)*4)/pics.length;pics.forEach((m,i)=>cover(c,m,px+i*(sw+4),py,sw,ph))}
     else{const g2=c.createLinearGradient(px,py,px+pw,py+ph);g2.addColorStop(0,shade(col,.84));g2.addColorStop(1,shade(col,.62));c.fillStyle=g2;c.fillRect(px,py,pw,ph);c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();const r2=rng(mo*31+s.id);for(let k=0;k<6;k++)sparkle(c,px+r2()*pw,py+r2()*ph,5+r2()*9,'rgba(255,255,255,.9)');c.restore();
-      c.textAlign='center';c.fillStyle=shade(col,-.35);c.fillText(fitText(c,s.artist,pw*.88,`400 ${'$'}px "Jersey 10","Noto Sans KR"`,Math.round(Math.min(pw*.19,ph*.36)),14),px+pw/2,py+ph*.45);
+      c.textAlign='center';c.fillStyle=shade(col,-.35);c.font=`400 ${nameSize}px "Jersey 10","Noto Sans KR"`;c.fillText(s.artist,px+pw/2,py+ph*.45);
       c.font=`600 ${Math.max(11,Math.round(pw*.045))}px "Noto Sans"`;c.fillStyle=shade(col,-.15);c.fillText(s.ds.length>1?`★ ${s.ds.length} nights ★`:'★ i was there ★',px+pw/2,py+ph*.45+Math.min(pw*.12,ph*.24));c.textAlign='left'}
   }
-  c.textBaseline='alphabetic';let cy=y+h-capH+lh*.35;
-  c.fillStyle='#2f2752';c.font=`700 ${Math.round(lh*1.02)}px "Noto Sans","Noto Sans KR"`;for(const l of tl){cy+=lh*1.22;c.fillText(l,px,cy)}
-  cy+=lh*1.25;c.font=`700 ${Math.round(lh*.9)}px "Noto Sans"`;c.fillStyle=col;c.fillText(fmtNights(s.ds),px,cy);
+  c.textBaseline='alphabetic';const dateY=y+h-Math.round(lh*1.05);
+  c.font=`700 ${Math.round(lh*.9)}px "Noto Sans"`;c.fillStyle=col;c.fillText(fmtNights(s.ds),px,dateY);
+  c.fillStyle='#2f2752';c.font=`700 ${Math.round(lh*1.02)}px "Noto Sans","Noto Sans KR"`;let cy=dateY-lh*1.3-(tl.length-1)*lh*1.22;for(const l of tl){c.fillText(l,px,cy);cy+=lh*1.22}
   c.restore();
 }
 // "📍 My check-in venues: A · B · C" summary under the cards
@@ -574,7 +574,11 @@ function drawFrame(c,W,H){
   if(!months.length){c.textAlign='center';c.fillStyle='#6f6494';c.font=`400 ${Math.round(1.3*(Math.round(W*.03)))}px "Jersey 10"`;c.fillText('bring a month back to start ♡',W/2,H/2);c.textAlign='left'}
   const vb=venueBlock(c,W);
   const cards=[];for(const m of months){const l=inMonth(m);if(l.length)l.forEach(s=>cards.push([m,s]));else cards.push([m,null])}
-  layout(cards.length,W,H,y+Math.round(W*.012),Math.round(W*.07)+vb.h).forEach((b,i)=>showCardDraw(c,b[0],b[1],b[2],b[3],cards[i][0],cards[i][1]));
+  const boxes=layout(cards.length,W,H,y+Math.round(W*.012),Math.round(W*.07)+vb.h);
+  let ns=0;if(boxes.length){const [,,bw,bh]=boxes[0];const tb=Math.max(28,Math.round(Math.min(bw,bh)*.11)),lh=Math.max(15,Math.round(bw*.058)),pw=bw-16,ph=bh-tb-Math.round(lh*(2*1.22+1.35)+lh*1.25)-14;
+    ns=Math.round(Math.min(pw*.19,ph*.36));c.font=`400 ${ns}px "Jersey 10","Noto Sans KR"`;const widest=Math.max(1,...cards.filter(x=>x[1]&&!x[1].media.length).map(x=>c.measureText(x[1].artist).width));
+    if(widest>pw*.88)ns=Math.max(14,Math.floor(ns*pw*.88/widest))}
+  boxes.forEach((b,i)=>showCardDraw(c,b[0],b[1],b[2],b[3],cards[i][0],cards[i][1],ns));
   vb.draw(H-Math.round(W*.07)-vb.h+Math.round(W*.012));
   c.textAlign='center';c.fillStyle=dark()?'#e9e3ff':'#3a2f66';c.font=`400 ${Math.round(1.3*(Math.round(W*.022)))}px "Jersey 10"`;c.fillText(`concert.zip  ♡  2026${S.name?'  ·  '+S.name:''}`,W/2,H-Math.round(W*.028));c.textAlign='left';
 }
