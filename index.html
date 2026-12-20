@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>concert.zip — 2026 Concert Replay</title>
-<meta name="claude:search" content="A Y2K-style year-end recap maker for concert fans. Fill a 12-month template by picking artist, tour and show date from a built-in 2026 list of K-pop and pop tours, add your own photos, remove empty months, and save one recap picture. Looks like a pastel Windows 98 paint program, like a fandom yearbook or concert diary.">
+<meta name="claude:search" content="A Y2K-style year-end recap maker for concert fans. Fill a 12-month template by picking artist, tour and show date from built-in 2024, 2025 and 2026 lists of K-pop and pop tours, add your own photos, remove empty months, and save one recap picture. Looks like a pastel Windows 98 paint program, like a fandom yearbook or concert diary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@ label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
 </header>
 <section class="hero">
   <h1>Every show you screamed at,<br><span>in one frame ✦</span></h1>
-  <p>Pick the artist, the tour and the night — dates and venues are already in. Fill in the months you went to a show, drop in your blurry concert photos, and save your 2026 replay as one picture.</p>
+  <p>Pick the artist, the tour and the night — dates and venues are already in. Fill in the months you went to a show, drop in your blurry concert photos, and save your year as one picture — 2024, 2025 or 2026.</p>
   <small>♡ your photos stay on your device. nothing is uploaded.</small>
 </section>
 
@@ -82,18 +82,19 @@ label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
 @media(max-width:640px){.body{grid-template-columns:minmax(0,1fr)}.left{border-right:0;border-bottom:1px solid var(--line)}.menu b,.menu u:nth-child(n+3){display:none}.pane{max-height:none}}
 </style>
 <main id="app" class="win">
-  <div class="tb"><span>♪ my 2026 concert replay — Paint.zip</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true">×</i></div>
+  <div class="tb"><span>♪ my concert replay — Paint.zip</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true">×</i></div>
   <div class="menu" aria-hidden="true"><u>File</u><u>Edit</u><u>View</u><u>Memories</u><em>save the feeling ♡</em></div>
   <div class="tools">
     <button class="btn pri" id="addBtn">＋ Add a show</button>
     <button class="btn" id="bgBtn">✿ Background</button>
+    <div class="seg" role="group" aria-label="Year" id="yearSeg"><button data-year="2024" aria-pressed="false">2024</button><button data-year="2025" aria-pressed="false">2025</button><button data-year="2026" aria-pressed="true">2026</button></div>
     <span class="sp"></span>
     <button class="btn pri" id="pngBtn">⤓ Save my replay (PNG)</button>
     
   </div>
   <div class="body">
     <section class="pane left" aria-labelledby="shH">
-      <h2 id="shH">♡ My 2026 <small id="shCount">0 shows</small></h2>
+      <h2 id="shH">♡ My <span id="yLbl">2026</span> <small id="shCount">0 shows</small></h2>
       <div class="mtools"><button class="btn" id="hideEmpty">✕ Remove empty months</button><button class="btn" id="restore" hidden>↺ Bring back all months</button></div>
       <div id="shows"></div>
     </section>
@@ -124,7 +125,7 @@ label.f{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
       <p class="tip">Months with no show say “no show this month”. Remove them one by one with ✕, or all at once at the top of the list.</p>
     </section>
   </div>
-  <div class="status"><span id="stA">0 photos</span><span id="stB">12 months</span><span>♡ 2026</span></div>
+  <div class="status"><span id="stA">0 photos</span><span id="stB">12 months</span><span id="yStat">♡ 2026</span></div>
 </main>
 <style>
 .bgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -175,7 +176,7 @@ footer{text-align:center;padding:26px 20px 40px;border-top:1px solid var(--line)
 footer b{display:block;font:400 24px var(--pix);color:#3a2f66;margin-bottom:4px}
 </style>
 <div class="how"><span><b>fill</b>your months</span><i>→</i><span><b>drop</b>your concert pics</span><i>→</i><span><b>save</b>your replay</span></div>
-<p class="src">Show lists come from the <a href="https://www.soompi.com/article/1797016wpp/2026-k-pop-tour-masterlist-concerts-fan-meetings-and-more">Soompi 2026 K-pop tour masterlist</a> (updated Nov 5) and the 2026 tour pages on <a href="https://en.wikipedia.org/wiki/Category:2026_concert_tours">Wikipedia</a>. Missing a fan meeting, festival or a smaller artist? Use “Not on the list” and type it in.</p>
+<p class="src">Show lists come from Soompi's K-pop tour masterlists for <a href="https://www.soompi.com/article/1727876wpp/2025-k-pop-tour-masterlist-concerts-fan-meetings-and-more">2025</a> and <a href="https://www.soompi.com/article/1797016wpp/2026-k-pop-tour-masterlist-concerts-fan-meetings-and-more">2026</a>, and from tour pages on Wikipedia for <a href="https://en.wikipedia.org/wiki/Category:2024_concert_tours">2024</a>, <a href="https://en.wikipedia.org/wiki/Category:2025_concert_tours">2025</a> and <a href="https://en.wikipedia.org/wiki/Category:2026_concert_tours">2026</a> (2024 K-pop comes from Wikipedia too, so smaller tours may be missing). Missing a fan meeting, festival or a smaller artist? Use “Not on the list” and type it in.</p>
 <footer><b>the fandom never ends</b>concert.zip © 2026 · love, save, repeat ✧</footer>
 
 <style>
@@ -234,10 +235,10 @@ const shortDate=k=>{if(!k)return'';const[y,m,d]=k.split('-').map(Number);return 
 const monOf=k=>k?+k.split('-')[1]:0;
 
 /* ---------- tour data ---------- */
-const ARTISTS=new Map();
+let ARTISTS=new Map();const DATA={};
 const ALIAS={svt:'SEVENTEEN',skz:'Stray Kids',bangtan:'BTS',bp:'BLACKPINK',gd:'BIGBANG',gaga:'Lady Gaga',weeknd:'The Weeknd',hs:'Harry Styles',ari:'Ariana Grande',tomorrowxtogether:'TXT',gidle:'i-dle',lsf:'LE SSERAFIM',bnd:'BOYNEXTDOOR',nct:'NCT 127',bruno:'Bruno Mars',olivia:'Olivia Rodrigo'};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u9fff\uac00-\ud7af]/g,'');
-function parse(txt,cat){
+function parse(txt,cat,y,MAP){
   for(const line of txt.split('\n')){
     if(!line.includes('»'))continue;
     const [head,body]=line.split('»');const [artist,tour]=head.split('¦');
@@ -245,28 +246,44 @@ function parse(txt,cat){
     for(const seg of body.split(';')){
       const at=seg.indexOf('@'),hs=seg.lastIndexOf('#');if(at<0)continue;
       const days=seg.slice(0,at).split(','),city=seg.slice(at+1,hs<0?undefined:hs).trim(),venue=hs<0?'':seg.slice(hs+1).trim();
-      for(const d of days)shows.push({d:`2026-${d.slice(0,2)}-${d.slice(2,4)}`,city,venue});
+      for(const d of days)shows.push({d:`${y}-${d.slice(0,2)}-${d.slice(2,4)}`,city,venue});
     }
     shows.sort((a,b)=>a.d.localeCompare(b.d));
     const k=artist.trim();
-    if(!ARTISTS.has(k))ARTISTS.set(k,{name:k,cat,key:norm(k),tours:[]});
-    ARTISTS.get(k).tours.push({name:(tour||'').trim()||'2026 Tour',shows});
+    if(!MAP.has(k))MAP.set(k,{name:k,cat,key:norm(k),tours:[]});
+    MAP.get(k).tours.push({name:(tour||'').trim()||`${y} Tour`,shows});
   }
 }
-const dataReady=Promise.all([['data/kpop.txt','k'],['data/global.txt','g']].map(([u,c])=>fetch(u).then(r=>r.ok?r.text():'').then(t=>parse(t,c)).catch(()=>{})));
+const YEARS=[2024,2025,2026];let dataReady=Promise.resolve();
+// tour lists live in data/<year>/kpop.txt and data/<year>/global.txt; each year loads once, when first picked
+function loadYear(y){
+  if(!DATA[y]){const MAP=new Map();DATA[y]={MAP,ready:Promise.all([['kpop','k'],['global','g']].map(([f,c])=>fetch(`data/${y}/${f}.txt`).then(r=>r.ok?r.text():'').then(t=>parse(t,c,y,MAP)).catch(()=>{})))}}
+  ARTISTS=DATA[y].MAP;dataReady=DATA[y].ready;return dataReady;
+}
 
 /* ---------- state ---------- */
 const SIZES={post:[1080,1350],story:[1080,1920],square:[1080,1080]};
 const BGS=[['dream','Dreamy'],['pink','Pink grid'],['blue','Blue grid'],['lilac','Lilac check'],['night','Starry'],['photo','My photo']];
 const SWATCH=['#5b44a8','#d9629b','#4aa3c9','#6bb08a','#e3a948','#2f2752','#a58be0','#ef7f87','#8fb6e6','#f4c7dc'];
-const S={title:'my 2026 concert replay',note:'Money flies, memories stay ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,venues:true,shows:[],hidden:[]};
+const S={year:2026,years:{},title:'my 2026 concert replay',note:'Money flies, memories stay ♡',name:'',bg:'dream',color:'#5b44a8',font:'pix',size:'post',stats:true,venues:true,shows:[],hidden:[]};
 let bgImg=null,uid=1;
 const evKey=s=>[s.artist,s.tour,s.city,s.venue].join('|');
 try{const sv=JSON.parse(localStorage.getItem('czip26')||'null');if(sv){if(sv.note==='every lightstick, every scream, every sore throat ♡')delete sv.note;
   // older saves kept one entry per night: merge nights of the same show
-  const merged=[];for(const s of (sv.shows||[])){const ds=s.ds||(s.d?[s.d]:[]);const k=evKey(s);const ex=merged.find(x=>evKey(x)===k);if(ex)ex.ds=[...new Set([...ex.ds,...ds])].sort();else merged.push({id:s.id,artist:s.artist,tour:s.tour,city:s.city||'',venue:s.venue||'',ds,note:s.note||''})}
-  Object.assign(S,sv,{shows:merged.map(s=>({...s,m:monOf(s.ds[0])||s.m||1,media:[],cover:0})),hidden:sv.hidden||[]});uid=Math.max(1,...S.shows.map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
-const persist=()=>{try{localStorage.setItem('czip26',JSON.stringify({...S,shows:S.shows.map(({media,cover,...r})=>r)}))}catch(e){}};
+  const fix=list=>{const merged=[];for(const s of (list||[])){const ds=s.ds||(s.d?[s.d]:[]);const k=evKey(s);const ex=merged.find(x=>evKey(x)===k);if(ex)ex.ds=[...new Set([...ex.ds,...ds])].sort();else merged.push({id:s.id,artist:s.artist,tour:s.tour,city:s.city||'',venue:s.venue||'',ds,note:s.note||''})}return merged.map(s=>({...s,m:monOf(s.ds[0])||s.m||1,media:[],cover:0}))};
+  // saves from before the year picker hold only 2026
+  const years=sv.years||{2026:{shows:sv.shows||[],hidden:sv.hidden||[]}};for(const y in years)years[y]={shows:fix(years[y].shows),hidden:years[y].hidden||[]};
+  const year=YEARS.includes(+sv.year)?+sv.year:2026;delete sv.shows;delete sv.hidden;
+  Object.assign(S,sv,{year,years,shows:(years[year]||{}).shows||[],hidden:(years[year]||{}).hidden||[]});uid=Math.max(1,...Object.values(years).flatMap(v=>v.shows).map(s=>s.id+1));if(!BGS.some(b=>b[0]===S.bg)||S.bg==='photo')S.bg='dream'}}catch(e){}
+const strip=list=>list.map(({media,cover,...r})=>r);
+const persist=()=>{try{S.years[S.year]={shows:S.shows,hidden:S.hidden};const yrs={};for(const y in S.years)yrs[y]={shows:strip(S.years[y].shows),hidden:S.years[y].hidden};const {shows,hidden,years,...rest}=S;localStorage.setItem('czip26',JSON.stringify({...rest,years:yrs}))}catch(e){}};
+function setYear(y){
+  if(y===S.year)return;S.years[S.year]={shows:S.shows,hidden:S.hidden};
+  const old=S.year;S.year=y;const v=S.years[y]||{shows:[],hidden:[]};S.shows=v.shows;S.hidden=v.hidden;
+  S.title=S.title.replace(new RegExp('\\b'+old+'\\b'),y);$('#tTitle').value=S.title;
+  loadYear(y);syncYear();persist();renderShows();draw();
+}
+function syncYear(){$$('[data-year]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.year===S.year));$('#yLbl').textContent=S.year;$('#yStat').textContent='♡ '+S.year}
 const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||''));
 const visibleMonths=()=>[...Array(12)].map((_,i)=>i+1).filter(m=>!S.hidden.includes(m));
 const nights=()=>S.shows.reduce((n,s)=>n+Math.max(1,s.ds.length),0);
@@ -360,7 +377,7 @@ const hasNight=(artist,tour,city,venue,d)=>S.shows.some(x=>x.artist===artist&&x.
 function renderPick(){
   const b=$('#pickBody');
   $('#pickT').textContent=P.month?`find_a_show.exe — ${MONL[P.month-1]}`:'find_a_show.exe';
-  if(!ARTISTS.size){b.innerHTML='<p>Loading the 2026 tour list…</p>';dataReady.then(()=>dlg.open&&renderPick());return}
+  if(!ARTISTS.size){b.innerHTML=`<p>Loading the ${S.year} tour list…</p>`;dataReady.then(()=>dlg.open&&renderPick());return}
   if(P.step==='artist'){
     const list=matches();
     b.innerHTML=`<label class="f" for="q" style="margin-top:0">Who did you see${P.month?' in '+MONL[P.month-1]:''}?</label>
@@ -370,7 +387,7 @@ function renderPick(){
       ${P.q?'':`<div class="chips">${POP.filter(n=>ARTISTS.has(n)&&toursOf(ARTISTS.get(n)).length).map(n=>`<button data-artist="${esc(n)}">${esc(n)}</button>`).join('')}</div>`}
       <div class="list">${list.slice(0,60).map(a=>`<button data-artist="${esc(a.name)}"><span><b>${esc(a.name)}</b><br><small>${esc(toursOf(a).map(x=>x.t.name).join(' · '))}</small></span><span class="tag ${a.cat==='k'?'k':''}">${a.cat==='k'?'K-pop':'Global'}</span></button>`).join('')}
       ${list.length>60?`<p style="font-size:12.5px;color:var(--mute)">${list.length-60} more — keep typing to narrow it down.</p>`:''}
-      ${!list.length?`<p style="color:var(--mute)">No match${P.month?' with a show in '+MONL[P.month-1]:''} on the 2026 list.</p>`:''}
+      ${!list.length?`<p style="color:var(--mute)">No match${P.month?' with a show in '+MONL[P.month-1]:''} on the ${S.year} list.</p>`:''}
       <button data-manual style="justify-content:center;border-style:dashed">✎ Not on the list — type my show in</button></div>`;
     const q=$('#q');q.addEventListener('input',()=>{P.q=q.value;const pos=q.selectionStart;renderPick();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)});
   }
@@ -393,13 +410,13 @@ function renderPick(){
   }
   if(P.step==='night'){
     const s=S.shows.find(x=>x.id===P.edit);
-    b.innerHTML=`<form id="nf"><p style="margin:0">Add another night of <b>${esc(evTitle(s))}</b></p><label class="f" for="nD">Date</label><input type="date" id="nD" required min="2026-01-01" max="2026-12-31">
+    b.innerHTML=`<form id="nf"><p style="margin:0">Add another night of <b>${esc(evTitle(s))}</b></p><label class="f" for="nD">Date</label><input type="date" id="nD" required min="${S.year}-01-01" max="${S.year}-12-31">
       <div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add night</button></div></form>`;
     $('#nf').addEventListener('submit',e=>{e.preventDefault();addNights(s,[$('#nD').value])});
   }
   if(P.step==='manual'){
-    const mm=String(P.month||1).padStart(2,'0'),last=new Date(2026,P.month||12,0).getDate();
-    const rng=`min="${P.month?`2026-${mm}-01`:'2026-01-01'}" max="${P.month?`2026-${mm}-${last}`:'2026-12-31'}"`;
+    const mm=String(P.month||1).padStart(2,'0'),last=new Date(S.year,P.month||12,0).getDate(),Y=S.year;
+    const rng=`min="${P.month?`${Y}-${mm}-01`:`${Y}-01-01`}" max="${P.month?`${Y}-${mm}-${last}`:`${Y}-12-31`}"`;
     b.innerHTML=`<form id="mf"><div class="grid2">
       <div><label class="f" for="mA">Artist</label><input type="text" id="mA" required value="${esc(P.artist||'')}" placeholder="Name of artist / band / group"></div>
       <div><label class="f" for="mT">Show name</label><input type="text" id="mT" value="${esc(P.artist&&P.tour!=null?ARTISTS.get(P.artist)?.tours[P.tour]?.name:'')}" placeholder="Tour, fan meeting, festival…"></div>
@@ -409,7 +426,7 @@ function renderPick(){
       <div id="mDs"><label class="f">Night(s)</label><input type="date" class="md" aria-label="Night 1" required ${rng}></div>
       </div><button type="button" class="btn" id="mMore" style="margin-top:8px">＋ another night</button>
       <div class="foot" style="margin:14px -14px -14px"><button type="button" class="btn" data-back>Back</button><button class="btn pri">Add show</button></div></form>`;
-    $('#mMore').onclick=()=>{const i=document.createElement('input');i.type='date';i.className='md';i.min='2026-01-01';i.max='2026-12-31';i.style.marginTop='6px';i.setAttribute('aria-label','Another night');$('#mDs').appendChild(i);i.focus()};
+    $('#mMore').onclick=()=>{const i=document.createElement('input');i.type='date';i.className='md';i.min=`${S.year}-01-01`;i.max=`${S.year}-12-31`;i.style.marginTop='6px';i.setAttribute('aria-label','Another night');$('#mDs').appendChild(i);i.focus()};
     $('#mf').addEventListener('submit',e=>{e.preventDefault();const ds=[...new Set($$('#mDs .md').map(i=>i.value).filter(Boolean))].sort();addEvent({artist:$('#mA').value.trim(),tour:$('#mT').value.trim()||$('#mK').value,city:$('#mC').value.trim(),venue:$('#mV').value.trim()},ds)});
   }
 }
@@ -589,7 +606,7 @@ function drawFrame(c,W,H){
     if(widest>pw*.88)ns=Math.max(14,Math.floor(ns*pw*.88/widest))}
   boxes.forEach((b,i)=>showCardDraw(c,b[0],b[1],b[2],b[3],cards[i][0],cards[i][1],ns));
   vb.draw(H-Math.round(W*.07)-vb.h+Math.round(W*.012));
-  c.textAlign='center';c.fillStyle=dark()?'#e9e3ff':'#3a2f66';c.font=`400 ${Math.round(1.3*(Math.round(W*.022)))}px "Jersey 10"`;c.fillText(`concert.zip  ♡  2026${S.name?'  ·  '+S.name:''}`,W/2,H-Math.round(W*.028));c.textAlign='left';
+  c.textAlign='center';c.fillStyle=dark()?'#e9e3ff':'#3a2f66';c.font=`400 ${Math.round(1.3*(Math.round(W*.022)))}px "Jersey 10"`;c.fillText(`concert.zip  ♡  ${S.year}${S.name?'  ·  '+S.name:''}`,W/2,H-Math.round(W*.028));c.textAlign='left';
 }
 const cv=$('#cv'),ctx=cv.getContext('2d');let raf=0;
 function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const [W,H]=SIZES[S.size];if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}drawFrame(ctx,W,H)})}
@@ -603,13 +620,14 @@ async function save(blob,name){
 $('#outSave').onclick=()=>pending&&save(pending.blob,pending.name);
 $('#pngBtn').onclick=async()=>{
   await loadFonts();const [W,H]=SIZES[S.size];const c=document.createElement('canvas');c.width=W;c.height=H;drawFrame(c.getContext('2d'),W,H);
-  c.toBlob(b=>{const name=`concert-replay-2026-${S.size}.png`;pending={blob:b,name};$('#outBox').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="Your 2026 concert replay"><p>If the download doesn't start, press and hold (or right-click) the picture to save it.</p>`;$('#out').showModal();save(b,name)},'image/png');
+  c.toBlob(b=>{const name=`concert-replay-${S.year}-${S.size}.png`;pending={blob:b,name};$('#outBox').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="Your ${S.year} concert replay"><p>If the download doesn't start, press and hold (or right-click) the picture to save it.</p>`;$('#out').showModal();save(b,name)},'image/png');
 };
 
 /* ---------- boot ---------- */
+loadYear(S.year);syncYear();$('#yearSeg').onclick=e=>{const b=e.target.closest('[data-year]');if(b)setYear(+b.dataset.year)};
 syncPressed();renderShows();draw();
 loadFonts().then(draw);
-window.claude?.hot?.snapshot?.(()=>({...S,shows:S.shows.map(({media,cover,...r})=>r)}));
+
 }
 </script>
 </body>
