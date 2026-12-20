@@ -286,7 +286,7 @@ function setYear(y){
 function syncYear(){$$('[data-year]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.year===S.year));$('#yLbl').textContent=S.year;$('#yStat').textContent='♡ '+S.year}
 const inMonth=m=>S.shows.filter(s=>s.m===m).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||''));
 const visibleMonths=()=>[...Array(12)].map((_,i)=>i+1).filter(m=>!S.hidden.includes(m));
-const nights=()=>S.shows.reduce((n,s)=>n+Math.max(1,s.ds.length),0);
+const nights=()=>S.shows.reduce((n,s)=>n+new Set(s.ds).size,0);
 // "Mar 13 & 14", "Mar 13, 14 & 15", "Feb 28 & Mar 1"
 function fmtNights(ds){
   if(!ds.length)return'';const p=ds.map(k=>k.split('-').map(Number));const parts=[];let lastM=0;
@@ -328,7 +328,7 @@ $('#shows').addEventListener('click',e=>{
   if(a==='hide'){if(!S.hidden.includes(m))S.hidden.push(m)}
   if(a==='unhide'){S.hidden=S.hidden.filter(x=>x!==m)}
   if(a==='del')S.shows=S.shows.filter(x=>x!==s);
-  if(a==='rmd'){s.ds=s.ds.filter(d=>d!==t.dataset.d);s.m=monOf(s.ds[0])||s.m}
+  if(a==='rmd'){s.ds=s.ds.filter(d=>d!==t.dataset.d);if(!s.ds.length)S.shows=S.shows.filter(x=>x!==s);else s.m=monOf(s.ds[0])||s.m}
   if(a==='rm'){e.stopPropagation();e.preventDefault();s.media.splice(+t.dataset.j,1);if(s.cover>=s.media.length)s.cover=0}
   else if(a==='cover')s.cover=+t.dataset.j;
   if(['hide','unhide','del','rm','cover','rmd'].includes(a)){persist();renderShows();draw()}
@@ -576,7 +576,9 @@ function venueBlock(c,W){
     c.font=`600 ${fs}px "Noto Sans","Noto Sans KR"`;c.fillStyle=dark()?'#e9e3ff':'#3d3459';for(const l of lines){ty+=lh;c.fillText(l,pad+ip,ty)}
     c.restore()}};
 }
-function stats(){const sh=S.shows;const n=nights(),a=new Set(sh.map(s=>s.artist)).size,ci=new Set(sh.map(s=>s.city).filter(Boolean)).size,mo=new Set(sh.map(s=>s.m)).size;return [`${n} night${n===1?'':'s'}`,`${a} artist${a===1?'':'s'}`,`${ci} cit${ci===1?'y':'ies'}`,`${mo} month${mo===1?'':'s'} on tour`].join('  ✦  ')}
+// counts only what is in the frame: shows in months that were removed with ✕ are left out
+const key=t=>(t||'').split(',')[0].trim().toLowerCase();
+function stats(){const sh=visibleMonths().flatMap(m=>inMonth(m));const n=sh.reduce((x,s)=>x+new Set(s.ds).size,0),a=new Set(sh.map(s=>key(s.artist))).size,ci=new Set(sh.map(s=>key(s.city)).filter(Boolean)).size,mo=new Set(sh.map(s=>s.m)).size;return [`${n} night${n===1?'':'s'}`,`${a} artist${a===1?'':'s'}`,`${ci} cit${ci===1?'y':'ies'}`,`${mo} month${mo===1?'':'s'} on tour`].join('  ✦  ')}
 function header(c,W,H,top){
   const font=TF[S.font];c.textAlign='center';c.textBaseline='alphabetic';
   const pixT=S.font==='pix';const ts=Math.round(W*(pixT?.085:.066));const t=fitText(c,S.title||' ',W*.86,`${pixT?400:700} ${'$'}px ${font},"Noto Sans KR"`,ts,28);
